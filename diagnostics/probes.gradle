@@ -1,0 +1,7 @@
+// Exploratory checks for additional defects, separate from the Cleaner regression suite.
+// Run: gradle -I diagnostics/probes.gradle test --tests '*HypothesisProbeTest'
+allprojects {
+    afterEvaluate {
+        sourceSets.test.java.srcDir(new File(projectDir, 'diagnostics/probes'))
+    }
+}

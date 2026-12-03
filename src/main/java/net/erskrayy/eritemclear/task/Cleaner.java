@@ -9,7 +9,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -27,48 +27,54 @@ public class Cleaner extends BukkitRunnable {
 
     @Override
     public void run() {
-        Iterator<Map.Entry<UUID, TrackedItem>> iterator = plugin.getActiveHolograms().entrySet().iterator();
+        Map<UUID, TrackedItem> active = plugin.getActiveHolograms();
 
-        while (iterator.hasNext()) {
-            Map.Entry<UUID, TrackedItem> entry = iterator.next();
+        // Entity removal fires synchronous events that may change the live map.
+        // Copy entries as well as keys so callbacks cannot replace snapshot values.
+        for (Map.Entry<UUID, TrackedItem> entry : new LinkedHashMap<>(active).entrySet()) {
             UUID itemId = entry.getKey();
             TrackedItem data = entry.getValue();
+            if (active.get(itemId) != data) continue;
 
             try {
-                processItem(data, iterator);
+                if (processItem(data)) {
+                    active.remove(itemId, data);
+                }
             } catch (Exception ex) {
                 plugin.getLogger().warning("[Cleaner] Ошибка при обработке предмета " + itemId + ": " + ex);
-                hologram.remove(data.getDisplay());
-                iterator.remove();
+                // Keep unfinished cleanup for the next sweep. Recovery must not
+                // call the same failing entity API or abandon a live item.
             }
         }
     }
 
-    private void processItem(TrackedItem data, Iterator<Map.Entry<UUID, TrackedItem>> iterator) {
+    private boolean processItem(TrackedItem data) {
         TextDisplay display = data.getDisplay();
         Item item = data.getItem();
 
-        if (item == null || item.isDead() || display == null || display.isDead()) {
+        if (item == null || item.isDead()) {
             hologram.remove(display);
-            iterator.remove();
-            return;
+            return true;
         }
 
         Location loc = item.getLocation();
         boolean isChunkLoaded = loc.getWorld().isChunkLoaded(loc.getBlockX() >> 4, loc.getBlockZ() >> 4);
 
-        data.decrementTime();
+        if (data.getTimeLeft() > 0) {
+            data.decrementTime();
+        }
 
         if (data.getTimeLeft() <= 0) {
             if (isChunkLoaded) {
                 effects.play(item);
             }
-            display.remove();
+            hologram.remove(display);
             item.remove();
-            iterator.remove();
-        } else if (isChunkLoaded) {
+            return true;
+        } else if (isChunkLoaded && display != null && !display.isDead()) {
             int amount = item.getItemStack().getAmount();
             hologram.updateText(display, data.getTimeLeft(), amount);
         }
+        return false;
     }
 }
