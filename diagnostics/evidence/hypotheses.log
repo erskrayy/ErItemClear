@@ -1,0 +1,75 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+
+> Task :compileTestJava
+Note: /home/erskrayy/Projects/ErItemClear/diagnostics/probes/net/erskrayy/eritemclear/HypothesisProbeTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+HypothesisProbeTest > deferredSpawnDoesNotResurrectRemovedItem() PASSED
+
+HypothesisProbeTest > cancelledMergeKeepsTracking() FAILED
+    org.opentest4j.AssertionFailedError: expected: <net.erskrayy.eritemclear.data.TrackedItem@7381d6f0> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:30)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2860)
+        at app//net.erskrayy.eritemclear.HypothesisProbeTest.cancelledMergeKeepsTracking(HypothesisProbeTest.java:77)
+
+HypothesisProbeTest > cancelledDespawnKeepsTracking() FAILED
+    org.opentest4j.AssertionFailedError: expected: <net.erskrayy.eritemclear.data.TrackedItem@2dc73024> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:30)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2860)
+        at app//net.erskrayy.eritemclear.HypothesisProbeTest.cancelledDespawnKeepsTracking(HypothesisProbeTest.java:88)
+
+HypothesisProbeTest > duplicateDeferredSpawnCreatesOnlyOneDisplay() PASSED
+
+HypothesisProbeTest > cancelledPickupKeepsTracking() FAILED
+    org.opentest4j.AssertionFailedError: expected: <net.erskrayy.eritemclear.data.TrackedItem@4037cdb0> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:30)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2860)
+        at app//net.erskrayy.eritemclear.HypothesisProbeTest.cancelledPickupKeepsTracking(HypothesisProbeTest.java:66)
+
+UpdateHypothesisProbeTest > consumerExceptionMustNotCauseASecondDelivery() FAILED
+    org.opentest4j.AssertionFailedError: a callback failure is not a second HTTP result ==> expected: <1> but was: <2>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+        at app//net.erskrayy.eritemclear.UpdateHypothesisProbeTest.consumerExceptionMustNotCauseASecondDelivery(UpdateHypothesisProbeTest.java:57)
+
+6 tests completed, 4 failed
+
+> Task :test FAILED
+[Incubating] Problems report is available at: file:///home/erskrayy/Projects/ErItemClear/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/Projects/ErItemClear/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 10s
+4 actionable tasks: 3 executed, 1 up-to-date

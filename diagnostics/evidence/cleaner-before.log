@@ -1,0 +1,143 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+CleanerTest > nullDisplayMustNotCancelTheItemDeadline() FAILED
+    org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.nullDisplayMustNotCancelTheItemDeadline(CleanerTest.java:202)
+
+CleanerTest > removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.util.ConcurrentModificationException
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep(CleanerTest.java:163)
+
+        Caused by:
+        java.util.ConcurrentModificationException
+            at java.base/java.util.LinkedHashMap$LinkedHashIterator.remove(LinkedHashMap.java:1036)
+            at net.erskrayy.eritemclear.task.Cleaner.run(Cleaner.java:42)
+            at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+            ... 3 more
+
+CleanerTest > transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved() FAILED
+    org.opentest4j.AssertionFailedError: failed removal must remain pending ==> expected: <net.erskrayy.eritemclear.data.TrackedItem@50785f86> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2873)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved(CleanerTest.java:87)
+
+CleanerTest > missingDisplayMustNotCancelTheItemDeadline() FAILED
+    org.opentest4j.AssertionFailedError: losing a cosmetic entity must not disable item cleanup ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.missingDisplayMustNotCancelTheItemDeadline(CleanerTest.java:75)
+
+CleanerTest > removalListenerCanAddAnItemWithoutInvalidatingTheSweep() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.util.ConcurrentModificationException
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.removalListenerCanAddAnItemWithoutInvalidatingTheSweep(CleanerTest.java:131)
+
+        Caused by:
+        java.util.ConcurrentModificationException
+            at java.base/java.util.LinkedHashMap$LinkedHashIterator.remove(LinkedHashMap.java:1036)
+            at net.erskrayy.eritemclear.task.Cleaner.run(Cleaner.java:42)
+            at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+            ... 3 more
+
+CleanerTest > removalListenerReplacementForTheSameIdIsNotDiscarded() FAILED
+    org.opentest4j.AssertionFailedError: completion belongs only to the old entry ==> expected: <net.erskrayy.eritemclear.data.TrackedItem@638977e0> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2873)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.removalListenerReplacementForTheSameIdIsNotDiscarded(CleanerTest.java:188)
+
+CleanerTest > alreadyRemovedItemStillHasItsDisplayCleanedUp() PASSED
+
+CleanerTest > ordinaryCountdownAndRepeatedSweepsRemoveEachEntityOnce() PASSED
+
+CleanerTest > clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.util.ConcurrentModificationException
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning(CleanerTest.java:43)
+
+        Caused by:
+        java.util.ConcurrentModificationException
+            at java.base/java.util.HashMap$HashIterator.remove(HashMap.java:1619)
+            at net.erskrayy.eritemclear.task.Cleaner.run(Cleaner.java:42)
+            at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+            ... 3 more
+
+CleanerTest > brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover() FAILED
+    org.opentest4j.AssertionFailedError: one failing entity must not abort the whole sweep ==> Unexpected exception thrown: java.lang.IllegalStateException: temporary display removal failure
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+        at app//org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:40)
+        at app//org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3218)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover(CleanerTest.java:104)
+
+        Caused by:
+        java.lang.IllegalStateException: temporary display removal failure
+            at be.seeseemelk.mockbukkit.entity.EntityMock.remove(EntityMock.java:744)
+            at net.erskrayy.eritemclear.item.Hologram.remove(Hologram.java:41)
+            at net.erskrayy.eritemclear.item.Hologram.remove(Hologram.java:40)
+            at net.erskrayy.eritemclear.task.Cleaner.run(Cleaner.java:41)
+            at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+            ... 3 more
+
+CleanerTest > transientTextFailureMustNotAbandonTheItem() FAILED
+    org.opentest4j.AssertionFailedError: live item must remain eligible for cleanup ==> expected: <net.erskrayy.eritemclear.data.TrackedItem@27b490de> but was: <null>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+        at app//org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+        at app//org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2873)
+        at app//net.erskrayy.eritemclear.task.CleanerTest.transientTextFailureMustNotAbandonTheItem(CleanerTest.java:60)
+
+11 tests completed, 9 failed
+
+> Task :test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/Projects/ErItemClear/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 9s
+4 actionable tasks: 3 executed, 1 up-to-date

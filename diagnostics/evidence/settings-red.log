@@ -1,0 +1,53 @@
+Task 1 RED, HEAD b963574a1ebc1c6670a18c748dc19d572216136d, Java 21
+Command: JAVA_HOME=/usr/lib/jvm/java-21-openjdk /home/erskrayy/.gradle/wrapper/dists/gradle-8.11.1-bin/bpt9gzteqjrbo1mjrsomdt32c/gradle-8.11.1/bin/gradle --no-daemon --console=plain --project-cache-dir /tmp/opencode/eritemclear-settings-cache test --tests 'net.erskrayy.eritemclear.config.SettingsTest'
+Actual output excerpts (before changing production Settings):
+
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [1] -1 FAILED
+    org.gradle.internal.exceptions.DefaultMultiCauseException: Multiple Failures (2 failures)
+        org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+        org.opentest4j.AssertionFailedError: expected: <60> but was: <-1>
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [2] 0 FAILED
+        org.opentest4j.AssertionFailedError: expected: <60> but was: <0>
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [3] 604801 FAILED
+        org.opentest4j.AssertionFailedError: expected: <60> but was: <604801>
+SettingsTest > returnedCollectionsCannotChangeTheActiveConfiguration() FAILED
+        org.opentest4j.AssertionFailedError: Expected java.lang.UnsupportedOperationException to be thrown, but nothing was thrown.
+SettingsTest > rejectsBooleanStringsInsteadOfSilentlyUsingDefaults() FAILED
+    org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+SettingsTest > failedReloadPreservesEveryPreviouslyPublishedCollection() FAILED
+        org.opentest4j.AssertionFailedError: expected: <60> but was: <90>
+        org.opentest4j.AssertionFailedError: expected: <{DIAMOND=120}> but was: <{DIAMOND=30}>
+        org.opentest4j.AssertionFailedError: expected: <{world=180}> but was: <{world=45}>
+        org.opentest4j.AssertionFailedError: expected: <[STONE]> but was: <[DIRT]>
+SettingsTest > rejectsNumericStringsInsteadOfSilentlyUsingDefaults() FAILED
+    org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+SettingsTest > materialNormalizationDoesNotDependOnProcessLocale() FAILED
+    org.opentest4j.AssertionFailedError: expected: <{DIAMOND=120}> but was: <{DİAMOND=120}>
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [1] missing_namespace FAILED
+    org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [2] Bad:key FAILED
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [3] namespace: FAILED
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [4] :key FAILED
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [5] a:b:c FAILED
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [6] a:bad key FAILED
+
+14 tests completed, 14 failed
+BUILD FAILED in 8s
+Exit code: 1
+
+Additional RED for the clarified Commands message contract (before updating defaults):
+Command suffix: test --tests '*SettingsTest.command*' --tests '*SettingsTest.existingUserMessage*' --tests '*MigrationTest.migrationAddsCommand*'
+MigrationTest > migrationAddsCommandMessagesWhilePreservingLegacyUserTemplates() FAILED
+SettingsTest > commandDefaultsProvideEveryIntegrationMessage() FAILED
+SettingsTest > commandStatisticsDefaultsShowEntitiesAndStackItemsSeparately() FAILED
+    org.opentest4j.AssertionFailedError: &fВсего в трекинге: &a2 &fпредметов ==> expected: <true> but was: <false>
+SettingsTest > commandProgressAndStatusUseTheAgreedPlaceholders() FAILED
+SettingsTest > existingUserMessageTemplatesKeepTheirOriginalPlaceholders() PASSED
+5 tests completed, 4 failed
+BUILD FAILED in 5s
+Exit code: 1
+
+Self-review characterization: overlongPdcKeyReportsTheConfigurationPath initially failed because
+Paper accepts syntactically valid keys longer than 255 characters. This unsupported length-limit
+assumption was removed from the test; validPdcKeysPreserveNamespaceAndPathWithoutAnArtificialLengthLimit
+now checks compatibility without imposing a new restriction on existing valid configurations.

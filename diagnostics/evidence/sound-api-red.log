@@ -1,0 +1,2 @@
+Sound is enum: false
+Old Settings validation fails: java.lang.IllegalArgumentException: org.bukkit.Sound is not an enum class

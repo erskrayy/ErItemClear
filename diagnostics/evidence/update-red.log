@@ -1,0 +1,900 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+GithubApiTest > consumerExceptionMustNotCauseASecondDelivery() FAILED
+    org.opentest4j.AssertionFailedError: a callback failure is not a second HTTP result ==> expected: <1> but was: <2>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+        at app//net.erskrayy.eritemclear.update.GithubApiTest.consumerExceptionMustNotCauseASecondDelivery(GithubApiTest.java:53)
+
+1 test completed, 1 failed
+
+> Task :test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 7s
+4 actionable tasks: 4 executed
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :compileTestJava FAILED
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:236: error: cannot find symbol
+    private static final class FakeTransport implements GithubApi.Transport {
+                                                                 ^
+  symbol:   class Transport
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:263: error: cannot find symbol
+        GithubApi.Cancellable dispatch(Runnable action) { return schedule(action, Duration.ZERO); }
+                 ^
+  symbol:   class Cancellable
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:264: error: cannot find symbol
+        GithubApi.Cancellable schedule(Runnable action, Duration delay) {
+                 ^
+  symbol:   class Cancellable
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:238: error: cannot find symbol
+        final List<CompletableFuture<GithubApi.Response>> futures = new ArrayList<>();
+                                              ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:243: error: cannot find symbol
+        public CompletableFuture<GithubApi.Response> send(HttpRequest request) {
+                                          ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:45: error: cannot find symbol
+    private Version version(String value) { return Version.parse(value).orElseThrow(); }
+            ^
+  symbol:   class Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:61: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                 ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:61: error: incompatible types: try-with-resources not applicable to variable type
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                         ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:66: error: cannot find symbol
+            assertEquals("available: v2.0.0", alert.getStatus());
+                                                   ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:76: error: cannot find symbol
+        verify(api).close();
+                   ^
+  symbol:   method close()
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:81: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                 ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:81: error: incompatible types: try-with-resources not applicable to variable type
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                         ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:97: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+            try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                     ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:97: error: incompatible types: try-with-resources not applicable to variable type
+            try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                             ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:108: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                 ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:108: error: incompatible types: try-with-resources not applicable to variable type
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                         ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:113: error: cannot find symbol
+            alert.setEnabled(false);
+                 ^
+  symbol:   method setEnabled(boolean)
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:114: error: cannot find symbol
+            verify(api).cancel();
+                       ^
+  symbol:   method cancel()
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:117: error: cannot find symbol
+            assertEquals("disabled", alert.getStatus());
+                                          ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:120: error: cannot find symbol
+            alert.setEnabled(true);
+                 ^
+  symbol:   method setEnabled(boolean)
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:124: error: cannot find symbol
+            assertEquals("available: 2.1.0", alert.getStatus());
+                                                  ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:131: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        UpdateAlert alert = new UpdateAlert(plugin, api);
+                            ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:135: error: cannot find symbol
+        alert.close();
+             ^
+  symbol:   method close()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:136: error: cannot find symbol
+        alert.close();
+             ^
+  symbol:   method close()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:139: error: cannot find symbol
+        alert.setEnabled(true);
+             ^
+  symbol:   method setEnabled(boolean)
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:141: error: cannot find symbol
+        assertEquals("closed", alert.getStatus());
+                                    ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:142: error: cannot find symbol
+        verify(api, times(1)).close();
+                             ^
+  symbol:   method close()
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:149: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                 ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:149: error: incompatible types: try-with-resources not applicable to variable type
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                         ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:165: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                 ^
+  required: BetterItemClear
+  found:    BetterItemClear,GithubApi
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:165: error: incompatible types: try-with-resources not applicable to variable type
+        try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                         ^
+    (UpdateAlert cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:170: error: cannot find symbol
+            assertEquals("error", alert.getStatus());
+                                       ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:175: error: cannot find symbol
+            assertEquals("available: 2.1.0", alert.getStatus());
+                                                  ^
+  symbol:   method getStatus()
+  location: variable alert of type UpdateAlert
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:25: error: constructor GithubApi in class GithubApi cannot be applied to given types;
+    private final GithubApi api = new GithubApi(URI.create("https://example.invalid/releases/latest"),
+                                  ^
+  required: JavaPlugin,String
+  found:    URI,FakeTransport,dispatcher[...]patch,retries::schedule,warnings::add,Clock
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:31: error: cannot find symbol
+        api.close();
+           ^
+  symbol:   method close()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:56: error: cannot find symbol
+        assertTrue(api.isChecking());
+                      ^
+  symbol:   method isChecking()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:64: error: cannot find symbol
+        assertFalse(api.isChecking());
+                       ^
+  symbol:   method isChecking()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:88: error: cannot find symbol
+        assertEquals("error", api.getStatus());
+                                 ^
+  symbol:   method getStatus()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:101: error: cannot find symbol
+        assertEquals("retrying", api.getStatus());
+                                    ^
+  symbol:   method getStatus()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:124: error: cannot find symbol
+        assertFalse(api.isChecking());
+                       ^
+  symbol:   method isChecking()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:166: error: cannot find symbol
+        api.close();
+           ^
+  symbol:   method close()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:174: error: cannot find symbol
+        assertEquals("closed", api.getStatus());
+                                  ^
+  symbol:   method getStatus()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:181: error: cannot find symbol
+        api.close();
+           ^
+  symbol:   method close()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:187: error: constructor GithubApi in class GithubApi cannot be applied to given types;
+        try (GithubApi checking = new GithubApi(URI.create("https://example.invalid"), other,
+                                  ^
+  required: JavaPlugin,String
+  found:    URI,FakeTransport,dispatcher[...]patch,retries::schedule,warnings::add,Clock
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:187: error: incompatible types: try-with-resources not applicable to variable type
+        try (GithubApi checking = new GithubApi(URI.create("https://example.invalid"), other,
+                       ^
+    (GithubApi cannot be converted to AutoCloseable)
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:190: error: cannot find symbol
+            checking.close();
+                    ^
+  symbol:   method close()
+  location: variable checking of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:200: error: cannot find symbol
+        api.cancel();
+           ^
+  symbol:   method cancel()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:213: error: cannot find symbol
+        CompletableFuture<GithubApi.Response> old = transport.futures.getFirst();
+                                   ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:214: error: cannot find symbol
+        api.cancel();
+           ^
+  symbol:   method cancel()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:217: error: cannot find symbol
+        old.complete(new GithubApi.Response(500, "old failure", null));
+                                  ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:221: error: cannot find symbol
+        assertEquals("success", api.getStatus());
+                                   ^
+  symbol:   method getStatus()
+  location: variable api of type GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:242: error: method does not override or implement a method from a supertype
+        @Override
+        ^
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:245: error: cannot find symbol
+            CompletableFuture<GithubApi.Response> future = ignoreCancellation
+                                       ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:247: error: method does not override or implement a method from a supertype
+                        @Override public boolean cancel(boolean interrupt) { return false; }
+                        ^
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:255: error: cannot find symbol
+            futures.getLast().complete(new GithubApi.Response(status, body, retryAfter));
+                                                    ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:258: error: method does not override or implement a method from a supertype
+        @Override public void close() { closed = true; }
+        ^
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:36: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport()) {
+             ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:36: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport()) {
+                                           ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:37: error: cannot find symbol
+            GithubApi.Response response = transport.send(request(server)).get(5, TimeUnit.SECONDS);
+                     ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:58: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport()) {
+             ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:58: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport()) {
+                                           ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:61: error: package HttpTransport does not exist
+            assertInstanceOf(HttpTransport.ResponseTooLargeException.class, failure.getCause());
+                                          ^
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:74: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+             ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:74: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+                                           ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:75: error: cannot find symbol
+            CompletableFuture<GithubApi.Response> response = transport.send(HttpRequest.newBuilder(
+                                       ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:93: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+             ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:93: error: cannot find symbol
+        try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+                                           ^
+  symbol:   class HttpTransport
+  location: class HttpTransportTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:94: error: cannot find symbol
+            CompletableFuture<GithubApi.Response> response = transport.send(HttpRequest.newBuilder(
+                                       ^
+  symbol:   class Response
+  location: class GithubApi
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:12: error: cannot find symbol
+        assertTrue(Version.isNewerStable("v2.0.0", "1.9.9"));
+                   ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:13: error: cannot find symbol
+        assertFalse(Version.isNewerStable("1.9.9", "v2.0.0"));
+                    ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:14: error: cannot find symbol
+        assertFalse(Version.isNewerStable("v2.0.0+build.2", "2.0.0+build.1"));
+                    ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:15: error: cannot find symbol
+        assertFalse(Version.isNewerStable("2.1.0-rc.1", "2.0.0"));
+                    ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:17: error: cannot find symbol
+            assertFalse(Version.isNewerStable("3.0.0", current), current);
+                        ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:19: error: cannot find symbol
+        assertFalse(Version.isNewerStable("3.0.0+dev", "2.0.0"));
+                    ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:38: error: cannot find symbol
+            assertTrue(Version.parse(invalid).isEmpty(), invalid);
+                       ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:39: error: cannot find symbol
+            assertFalse(Version.isNewerStable(invalid, "1.0.0"));
+                        ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:41: error: cannot find symbol
+        assertTrue(Version.parse(null).isEmpty());
+                   ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:42: error: cannot find symbol
+        assertTrue(Version.parse("1.2.3-0+001").isPresent());
+                   ^
+  symbol:   variable Version
+  location: class VersionTest
+/home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:45: error: cannot find symbol
+    private Version version(String value) { return Version.parse(value).orElseThrow(); }
+                                                   ^
+  symbol:   variable Version
+  location: class VersionTest
+79 errors
+[Incubating] Problems report is available at: file:///home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:242: error: method does not override or implement a method from a supertype
+          @Override
+          ^
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:247: error: method does not override or implement a method from a supertype
+                          @Override public boolean cancel(boolean interrupt) { return false; }
+                          ^
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:258: error: method does not override or implement a method from a supertype
+          @Override public void close() { closed = true; }
+          ^
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:61: error: incompatible types: try-with-resources not applicable to variable type
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                           ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:81: error: incompatible types: try-with-resources not applicable to variable type
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                           ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:97: error: incompatible types: try-with-resources not applicable to variable type
+              try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                               ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:108: error: incompatible types: try-with-resources not applicable to variable type
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                           ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:149: error: incompatible types: try-with-resources not applicable to variable type
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                           ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:165: error: incompatible types: try-with-resources not applicable to variable type
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                           ^
+      (UpdateAlert cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:187: error: incompatible types: try-with-resources not applicable to variable type
+          try (GithubApi checking = new GithubApi(URI.create("https://example.invalid"), other,
+                         ^
+      (GithubApi cannot be converted to AutoCloseable)
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:61: error: package HttpTransport does not exist
+              assertInstanceOf(HttpTransport.ResponseTooLargeException.class, failure.getCause());
+                                            ^
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:66: error: cannot find symbol
+              assertEquals("available: v2.0.0", alert.getStatus());
+                                                     ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:76: error: cannot find symbol
+          verify(api).close();
+                     ^
+    symbol:   method close()
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:113: error: cannot find symbol
+              alert.setEnabled(false);
+                   ^
+    symbol:   method setEnabled(boolean)
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:114: error: cannot find symbol
+              verify(api).cancel();
+                         ^
+    symbol:   method cancel()
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:117: error: cannot find symbol
+              assertEquals("disabled", alert.getStatus());
+                                            ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:120: error: cannot find symbol
+              alert.setEnabled(true);
+                   ^
+    symbol:   method setEnabled(boolean)
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:124: error: cannot find symbol
+              assertEquals("available: 2.1.0", alert.getStatus());
+                                                    ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:135: error: cannot find symbol
+          alert.close();
+               ^
+    symbol:   method close()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:136: error: cannot find symbol
+          alert.close();
+               ^
+    symbol:   method close()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:139: error: cannot find symbol
+          alert.setEnabled(true);
+               ^
+    symbol:   method setEnabled(boolean)
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:141: error: cannot find symbol
+          assertEquals("closed", alert.getStatus());
+                                      ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:142: error: cannot find symbol
+          verify(api, times(1)).close();
+                               ^
+    symbol:   method close()
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:170: error: cannot find symbol
+              assertEquals("error", alert.getStatus());
+                                         ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:175: error: cannot find symbol
+              assertEquals("available: 2.1.0", alert.getStatus());
+                                                    ^
+    symbol:   method getStatus()
+    location: variable alert of type UpdateAlert
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:31: error: cannot find symbol
+          api.close();
+             ^
+    symbol:   method close()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:56: error: cannot find symbol
+          assertTrue(api.isChecking());
+                        ^
+    symbol:   method isChecking()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:64: error: cannot find symbol
+          assertFalse(api.isChecking());
+                         ^
+    symbol:   method isChecking()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:88: error: cannot find symbol
+          assertEquals("error", api.getStatus());
+                                   ^
+    symbol:   method getStatus()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:101: error: cannot find symbol
+          assertEquals("retrying", api.getStatus());
+                                      ^
+    symbol:   method getStatus()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:124: error: cannot find symbol
+          assertFalse(api.isChecking());
+                         ^
+    symbol:   method isChecking()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:166: error: cannot find symbol
+          api.close();
+             ^
+    symbol:   method close()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:174: error: cannot find symbol
+          assertEquals("closed", api.getStatus());
+                                    ^
+    symbol:   method getStatus()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:181: error: cannot find symbol
+          api.close();
+             ^
+    symbol:   method close()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:190: error: cannot find symbol
+              checking.close();
+                      ^
+    symbol:   method close()
+    location: variable checking of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:200: error: cannot find symbol
+          api.cancel();
+             ^
+    symbol:   method cancel()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:214: error: cannot find symbol
+          api.cancel();
+             ^
+    symbol:   method cancel()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:221: error: cannot find symbol
+          assertEquals("success", api.getStatus());
+                                     ^
+    symbol:   method getStatus()
+    location: variable api of type GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:61: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                   ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:81: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                   ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:97: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+              try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                       ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:108: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                   ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:131: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          UpdateAlert alert = new UpdateAlert(plugin, api);
+                              ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:149: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                   ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/service/UpdateAlertTest.java:165: error: constructor UpdateAlert in class UpdateAlert cannot be applied to given types;
+          try (UpdateAlert alert = new UpdateAlert(plugin, api)) {
+                                   ^
+    required: BetterItemClear
+    found:    BetterItemClear,GithubApi
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:25: error: constructor GithubApi in class GithubApi cannot be applied to given types;
+      private final GithubApi api = new GithubApi(URI.create("https://example.invalid/releases/latest"),
+                                    ^
+    required: JavaPlugin,String
+    found:    URI,FakeTransport,dispatcher[...]patch,retries::schedule,warnings::add,Clock
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:187: error: constructor GithubApi in class GithubApi cannot be applied to given types;
+          try (GithubApi checking = new GithubApi(URI.create("https://example.invalid"), other,
+                                    ^
+    required: JavaPlugin,String
+    found:    URI,FakeTransport,dispatcher[...]patch,retries::schedule,warnings::add,Clock
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:236: error: cannot find symbol
+      private static final class FakeTransport implements GithubApi.Transport {
+                                                                   ^
+    symbol:   class Transport
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:263: error: cannot find symbol
+          GithubApi.Cancellable dispatch(Runnable action) { return schedule(action, Duration.ZERO); }
+                   ^
+    symbol:   class Cancellable
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:264: error: cannot find symbol
+          GithubApi.Cancellable schedule(Runnable action, Duration delay) {
+                   ^
+    symbol:   class Cancellable
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:238: error: cannot find symbol
+          final List<CompletableFuture<GithubApi.Response>> futures = new ArrayList<>();
+                                                ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:243: error: cannot find symbol
+          public CompletableFuture<GithubApi.Response> send(HttpRequest request) {
+                                            ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:45: error: cannot find symbol
+      private Version version(String value) { return Version.parse(value).orElseThrow(); }
+              ^
+    symbol:   class Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:213: error: cannot find symbol
+          CompletableFuture<GithubApi.Response> old = transport.futures.getFirst();
+                                     ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:217: error: cannot find symbol
+          old.complete(new GithubApi.Response(500, "old failure", null));
+                                    ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:245: error: cannot find symbol
+              CompletableFuture<GithubApi.Response> future = ignoreCancellation
+                                         ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java:255: error: cannot find symbol
+              futures.getLast().complete(new GithubApi.Response(status, body, retryAfter));
+                                                      ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:36: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport()) {
+               ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:36: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport()) {
+                                             ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:37: error: cannot find symbol
+              GithubApi.Response response = transport.send(request(server)).get(5, TimeUnit.SECONDS);
+                       ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:58: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport()) {
+               ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:58: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport()) {
+                                             ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:74: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+               ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:74: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+                                             ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:75: error: cannot find symbol
+              CompletableFuture<GithubApi.Response> response = transport.send(HttpRequest.newBuilder(
+                                         ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:93: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+               ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:93: error: cannot find symbol
+          try (HttpTransport transport = new HttpTransport(client, deadlines::schedule)) {
+                                             ^
+    symbol:   class HttpTransport
+    location: class HttpTransportTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/HttpTransportTest.java:94: error: cannot find symbol
+              CompletableFuture<GithubApi.Response> response = transport.send(HttpRequest.newBuilder(
+                                         ^
+    symbol:   class Response
+    location: class GithubApi
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:12: error: cannot find symbol
+          assertTrue(Version.isNewerStable("v2.0.0", "1.9.9"));
+                     ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:13: error: cannot find symbol
+          assertFalse(Version.isNewerStable("1.9.9", "v2.0.0"));
+                      ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:14: error: cannot find symbol
+          assertFalse(Version.isNewerStable("v2.0.0+build.2", "2.0.0+build.1"));
+                      ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:15: error: cannot find symbol
+          assertFalse(Version.isNewerStable("2.1.0-rc.1", "2.0.0"));
+                      ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:17: error: cannot find symbol
+              assertFalse(Version.isNewerStable("3.0.0", current), current);
+                          ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:19: error: cannot find symbol
+          assertFalse(Version.isNewerStable("3.0.0+dev", "2.0.0"));
+                      ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:38: error: cannot find symbol
+              assertTrue(Version.parse(invalid).isEmpty(), invalid);
+                         ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:39: error: cannot find symbol
+              assertFalse(Version.isNewerStable(invalid, "1.0.0"));
+                          ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:41: error: cannot find symbol
+          assertTrue(Version.parse(null).isEmpty());
+                     ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:42: error: cannot find symbol
+          assertTrue(Version.parse("1.2.3-0+001").isPresent());
+                     ^
+    symbol:   variable Version
+    location: class VersionTest
+  /home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/src/test/java/net/erskrayy/eritemclear/update/VersionTest.java:45: error: cannot find symbol
+      private Version version(String value) { return Version.parse(value).orElseThrow(); }
+                                                     ^
+    symbol:   variable Version
+    location: class VersionTest
+  79 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 3s
+3 actionable tasks: 1 executed, 2 up-to-date
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test FAILED
+
+GithubApiTest > nonJsonJavaScriptSyntaxIsRejectedInsteadOfAcceptingAReleaseTag() FAILED
+    org.opentest4j.AssertionFailedError: {'tag_name':'2.0.0'} ==> expected: <[error]> but was: <[2.0.0]>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//net.erskrayy.eritemclear.update.GithubApiTest.nonJsonJavaScriptSyntaxIsRejectedInsteadOfAcceptingAReleaseTag(GithubApiTest.java:90)
+
+1 test completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 4s
+4 actionable tasks: 2 executed, 2 up-to-date
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test FAILED
+
+VersionTest > tagsWithinTheResponseLimitCannotExhaustTheParserStack() FAILED
+    org.opentest4j.AssertionFailedError: a bounded GitHub tag must not overflow the SemVer parser stack
+        at app//org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+        at app//org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+        at app//net.erskrayy.eritemclear.update.VersionTest.tagsWithinTheResponseLimitCannotExhaustTheParserStack(VersionTest.java:52)
+
+1 test completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/.local/share/opencode/worktree/582fbb/eritemclear-updater/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 4s
+4 actionable tasks: 2 executed, 2 up-to-date

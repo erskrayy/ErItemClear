@@ -1,0 +1,46 @@
+GREEN: isolated javac + JUnit Platform, Java 21; all GithubApiTest cases. No shared build outputs used or modified.
+HttpTransport and ExecutorScheduler are compiled as unchanged dependencies into the isolated directory.
+src/main/java/net/erskrayy/eritemclear/update/GithubApi.java SHA256=ddc223cba54cff28f0ad6a30fd145317143718aaa8afae026be986cfa5997034
+src/main/java/net/erskrayy/eritemclear/update/HttpTransport.java SHA256=4e091ab6c4ae66273d2a12c574ff4cc2f3c6c0704ccf767c5a975fb645680449
+src/main/java/net/erskrayy/eritemclear/update/ExecutorScheduler.java SHA256=d280e356e17bd52f5b61789a1232277ac09bd74866bd5ac1f98176d547304adc
+src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java SHA256=a55b4dd8117d180768678a4761b434613fb2c59a632ef8b3502b4721f796dba8
+Gson 2.10.1
+Compile: javac --release 21 -proc:none -encoding UTF-8 -cp <cached dependency jars> -d /tmp/opencode/eritemclear-json-green-0j0sr63y GithubApi.java HttpTransport.java ExecutorScheduler.java GithubApiTest.java
+Run: JUnit Platform selects GithubApiTest from isolated classes.
+->  ->  ->  ->  ->  ->  Gson runtime: file:/home/erskrayy/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar
+->  ->  ->  ->  ->  ->  
+Test run finished after 211 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        62 tests found           ]
+[         0 tests skipped         ]
+[        62 tests started         ]
+[         0 tests aborted         ]
+[        62 tests successful      ]
+[         0 tests failed          ]
+
+->  ->  Process exit code: 0
+Gson 2.11.0
+Compile: javac --release 21 -proc:none -encoding UTF-8 -cp <cached dependency jars> -d /tmp/opencode/eritemclear-json-green-3vd3f8xu GithubApi.java HttpTransport.java ExecutorScheduler.java GithubApiTest.java
+Run: JUnit Platform selects GithubApiTest from isolated classes.
+->  ->  ->  ->  ->  ->  Gson runtime: file:/home/erskrayy/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.11.0/527175ca6d81050b53bdd4c457a6d6e017626b0e/gson-2.11.0.jar
+->  ->  ->  ->  ->  ->  
+Test run finished after 202 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        62 tests found           ]
+[         0 tests skipped         ]
+[        62 tests started         ]
+[         0 tests aborted         ]
+[        62 tests successful      ]
+[         0 tests failed          ]
+
+->  ->  Process exit code: 0

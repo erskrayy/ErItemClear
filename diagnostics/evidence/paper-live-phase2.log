@@ -1,0 +1,101 @@
+Starting org.bukkit.craftbukkit.Main
+2026-12-03T15:48:53.934237155Z ServerMain WARN Advanced terminal features are not available in this environment
+[20:48:54 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.0.3+1; Arch Linux null) on Linux 7.3.4-arch1-1 (amd64)
+[20:48:54 INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[20:48:54 INFO]: [PluginInitializerManager] Initializing plugins...
+[20:48:54 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[20:48:54 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - ErItemClearSmoke (1.0), erItemClear (2.0.0)
+[20:48:58 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[20:49:00 INFO]: Loaded 1470 recipes
+[20:49:00 INFO]: Loaded 1584 advancements
+[20:49:00 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[20:49:01 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 508.3ms
+[20:49:01 INFO]: Starting minecraft server version 1.21.11
+[20:49:01 INFO]: Loading properties
+[20:49:01 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[20:49:01 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[20:49:01 INFO]: Server Ping Player Sample Count: 12
+[20:49:01 INFO]: Using 4 threads for Netty based IO
+[20:49:02 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[20:49:02 INFO]: Default game type: CREATIVE
+[20:49:02 INFO]: Generating keypair
+[20:49:02 INFO]: Starting Minecraft server on 127.0.0.1:25568
+[20:49:02 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[20:49:02 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[20:49:02 INFO]: [erItemClear] Loading server plugin erItemClear v2.0.0
+[20:49:02 INFO]: [ErItemClearSmoke] Loading server plugin ErItemClearSmoke v1.0
+[20:49:02 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[20:49:02 INFO]: Preparing level "auto-world"
+[20:49:02 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[20:49:02 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[20:49:03 INFO]: Loading 25 persistent chunks for world 'minecraft:overworld'...
+[20:49:03 INFO]: Preparing spawn area: 28%
+[20:49:03 INFO]: Prepared spawn area in 474 ms
+[20:49:03 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[20:49:03 INFO]: Prepared spawn area in 0 ms
+[20:49:03 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[20:49:03 INFO]: Prepared spawn area in 0 ms
+[20:49:03 INFO]: Done preparing level "auto-world" (0.891s)
+[20:49:03 INFO]: [erItemClear] Enabling erItemClear v2.0.0
+[20:49:03 INFO]: ==============================
+[20:49:03 INFO]: | ErItemClear ЗАПУЩЕН Версия: 2.0.0
+[20:49:03 INFO]: ==============================
+[20:49:03 INFO]: [ErItemClearSmoke] Enabling ErItemClearSmoke v1.0
+[20:49:03 INFO]: [spark] Starting background profiler...
+[WARN] Install JVM debug symbols to improve profile accuracy
+[WARN] Install JVM debug symbols to improve profile accuracy
+[20:49:04 INFO]: Running delayed init tasks
+[20:49:04 INFO]: Done (10.593s)! For help, type "help"
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS plugin-enabled
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS drop-survives-real-restart
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS deadline-survives-real-restart
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS tracker-restored-from-world
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS hologram-restored
+[20:49:05 INFO]: [ErItemClear] Версия: 2.0.0; сущности: 1; голограммы: 1; последний проход: 0.079 мс; ошибок: 0; ручная очистка: 0/0; обновления: disabled
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS command eic status
+[20:49:05 INFO]: [ErItemClear] Очистка запущена: 1 сущностей. Для отмены: /eic cancel
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS command eic clear
+[20:49:06 INFO]: [ErItemClear] Удалено сущностей: 1, предметов: 7. Ошибок удаления: 0.
+[20:49:06 INFO]: [ErItemClearSmoke] SMOKE PASS clear-after-restart
+[20:49:06 INFO]: [ErItemClearSmoke] SMOKE ALL COMPLETE
+[20:49:06 INFO]: Stopping server
+[20:49:06 INFO]: [ErItemClearSmoke] Disabling ErItemClearSmoke v1.0
+[20:49:06 INFO]: [erItemClear] Disabling erItemClear v2.0.0
+[20:49:06 INFO]: Saving players
+[20:49:06 INFO]: Saving worlds
+[20:49:06 INFO]: Saving chunks for level 'ServerLevel[auto-world]'/minecraft:overworld
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'auto-world'
+[20:49:06 INFO]: [ChunkHolderManager] Halted chunk system for world 'auto-world'
+[20:49:06 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'auto-world'
+[20:49:06 INFO]: [ChunkHolderManager] Saved 25 block chunks, 25 entity chunks, 0 poi chunks in world 'auto-world' in 0.07s
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'auto-world'
+[20:49:06 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'auto-world'
+[20:49:06 INFO]: Saving chunks for level 'ServerLevel[auto-world_nether]'/minecraft:the_nether
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'auto-world_nether'
+[20:49:06 INFO]: [ChunkHolderManager] Halted chunk system for world 'auto-world_nether'
+[20:49:06 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'auto-world_nether'
+[20:49:06 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'auto-world_nether' in 0.00s
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'auto-world_nether'
+[20:49:06 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'auto-world_nether'
+[20:49:06 INFO]: Saving chunks for level 'ServerLevel[auto-world_the_end]'/minecraft:the_end
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'auto-world_the_end'
+[20:49:06 INFO]: [ChunkHolderManager] Halted chunk system for world 'auto-world_the_end'
+[20:49:06 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'auto-world_the_end'
+[20:49:06 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'auto-world_the_end' in 0.00s
+[20:49:06 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'auto-world_the_end'
+[20:49:06 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'auto-world_the_end'
+[20:49:06 INFO]: ThreadedAnvilChunkStorage (auto-world): All chunks are saved
+[20:49:06 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:49:06 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:49:06 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:49:06 WARN]: *************************************************************************************
+[20:49:06 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[20:49:06 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[20:49:06 WARN]: It is recommended that you update as soon as possible
+[20:49:06 WARN]: https://papermc.io/downloads/paper
+[20:49:06 WARN]: *************************************************************************************
+[20:49:06 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[20:49:06 INFO]: All RegionFile I/O tasks to complete
+[20:49:06 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[20:49:06 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

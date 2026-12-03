@@ -1,0 +1,169 @@
+package smoke;
+
+import net.erskrayy.eritemclear.BetterItemClear;
+import net.erskrayy.eritemclear.item.ItemTracker;
+import org.bukkit.*;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.util.*;
+
+public final class SmokeHarness extends JavaPlugin {
+    private BetterItemClear target;
+    private World world;
+    private final List<Item> drops = new ArrayList<>();
+
+    @Override public void onEnable() {
+        if (new File("manual-mode").exists()) {
+            getLogger().info("Manual testing enabled; automatic smoke tasks are paused.");
+            return;
+        }
+        later(40, () -> {
+            target = (BetterItemClear) Bukkit.getPluginManager().getPlugin("erItemClear");
+            check(target != null && target.isEnabled(), "plugin-enabled");
+            world = Bukkit.getWorlds().getFirst();
+            world.setChunkForceLoaded(0, 0, true);
+            if (new File(getDataFolder(), "restart.yml").exists()) restored();
+            else expiry();
+        });
+    }
+
+    private void later(long ticks, Checked task) {
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            try { task.run(); }
+            catch (Throwable error) {
+                getLogger().log(java.util.logging.Level.SEVERE, "SMOKE FAIL", error);
+                Bukkit.shutdown();
+            }
+        }, ticks);
+    }
+
+    private void check(boolean condition, String name) {
+        if (!condition) throw new AssertionError(name);
+        getLogger().info("SMOKE PASS " + name);
+    }
+
+    private void command(String text) {
+        check(Bukkit.dispatchCommand(Bukkit.getConsoleSender(), text), "command " + text);
+    }
+
+    private Item drop(Material material, int count, double x) {
+        Item item = world.dropItem(new Location(world, x, 65, 1), new ItemStack(material, count));
+        item.setGravity(false); item.setVelocity(new org.bukkit.util.Vector()); item.setPickupDelay(200);
+        drops.add(item); return item;
+    }
+
+    private long deadline(Item item) {
+        Long value = item.getPersistentDataContainer().get(ItemTracker.DEADLINE_KEY, PersistentDataType.LONG);
+        if (value == null) throw new AssertionError("missing entity PDC deadline");
+        return value;
+    }
+
+    private void expiry() {
+        command("eic help"); command("eic status"); command("eic info");
+        Item item = drop(Material.STONE, 3, 1);
+        later(3, () -> {
+            var data = target.getItemTracker().get(item.getUniqueId());
+            check(data != null && deadline(item) == data.getExpiresAt(), "real-spawn-pdc");
+            check(data.getDisplay() != null && data.getDisplay().isValid(), "real-text-display");
+            var display = data.getDisplay();
+            later(50, () -> {
+                check(item.isDead(), "automatic-expiry");
+                check(display.isDead(), "expired-hologram-cleaned");
+                check(target.getItemTracker().get(item.getUniqueId()) == null, "expired-record-cleaned");
+                reloadAndClear();
+            });
+        });
+    }
+
+    private File configFile() { return new File(target.getDataFolder(), "config.yml"); }
+    private YamlConfiguration config() { return YamlConfiguration.loadConfiguration(configFile()); }
+    private long tasks() {
+        return Bukkit.getScheduler().getPendingTasks().stream().filter(t -> t.getOwner() == target).count();
+    }
+
+    private void reloadAndClear() throws Exception {
+        var cfg = config(); cfg.set("default-time", 120); cfg.save(configFile());
+        command("eic reload");
+        check(target.getSettings().getDefaultTime() == 120, "valid-reload");
+        long before = tasks();
+        cfg.set("default-time", -1); cfg.save(configFile()); command("eic reload");
+        check(target.getSettings().getDefaultTime() == 120, "invalid-reload-keeps-settings");
+        cfg.set("default-time", 120); cfg.save(configFile()); command("eic reload"); command("eic reload");
+        check(before == 1 && tasks() == 1, "one-task-after-reloads");
+        var batch = new ArrayList<Item>();
+        for (int i = 0; i < 5; i++) {
+            var item = drop(Material.COBBLESTONE, i + 1, 1 + i * 3);
+            target.getItemTracker().track(item); batch.add(item);
+        }
+        command("eic info"); command("eic clear");
+        later(1, () -> {
+            check(batch.stream().filter(Item::isDead).count() == 2, "clear-first-batch-two");
+            command("eic cancel");
+            later(2, () -> {
+                check(batch.stream().filter(item -> !item.isDead()).count() == 3, "cancel-preserves-remainder");
+                var next = config(); next.set("holograms.enabled", false); next.save(configFile()); command("eic reload");
+                check(target.getItemTracker().displayCount() == 0, "disable-holograms");
+                next.set("exclusions.enabled", true); next.set("exclusions.materials", List.of("COBBLESTONE"));
+                next.save(configFile()); command("eic reload");
+                check(batch.stream().filter(item -> !item.isDead()).allMatch(item ->
+                        !item.getPersistentDataContainer().has(ItemTracker.DEADLINE_KEY)), "reload-protects-drops");
+                batch.forEach(Item::remove);
+                next.set("exclusions.enabled", false); next.set("holograms.enabled", true);
+                next.save(configFile()); command("eic reload");
+                merge();
+            });
+        });
+    }
+
+    private void merge() {
+        Item first = drop(Material.DIRT, 3, 3); Item second = drop(Material.DIRT, 7, 3);
+        long earliest = System.currentTimeMillis() + 8000;
+        first.getPersistentDataContainer().set(ItemTracker.DEADLINE_KEY, PersistentDataType.LONG, earliest);
+        second.getPersistentDataContainer().set(ItemTracker.DEADLINE_KEY, PersistentDataType.LONG, earliest + 100000);
+        target.getItemTracker().track(first); target.getItemTracker().track(second);
+        later(55, () -> {
+            check(first.isDead() != second.isDead(), "native-item-merge");
+            Item survivor = first.isDead() ? second : first;
+            check(survivor.getItemStack().getAmount() == 10, "merge-stack-total");
+            check(deadline(survivor) == earliest, "merge-earliest-pdc");
+            survivor.remove();
+            persist();
+        });
+    }
+
+    private void persist() {
+        Item survivor = drop(Material.DIAMOND, 7, 8);
+        later(3, () -> {
+            var state = new YamlConfiguration(); state.set("uuid", survivor.getUniqueId().toString());
+            state.set("deadline", deadline(survivor));
+            getDataFolder().mkdirs(); state.save(new File(getDataFolder(), "restart.yml"));
+            check(!survivor.isDead(), "live-drop-before-shutdown");
+            getLogger().info("SMOKE PHASE1 COMPLETE");
+            Bukkit.shutdown();
+        });
+    }
+
+    private void restored() {
+        var state = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "restart.yml"));
+        UUID id = UUID.fromString(state.getString("uuid"));
+        Item item = world.getEntitiesByClass(Item.class).stream().filter(e -> e.getUniqueId().equals(id)).findFirst().orElse(null);
+        check(item != null && !item.isDead(), "drop-survives-real-restart");
+        check(deadline(item) == state.getLong("deadline"), "deadline-survives-real-restart");
+        var data = target.getItemTracker().get(id);
+        check(data != null && data.getExpiresAt() == state.getLong("deadline"), "tracker-restored-from-world");
+        check(data.getDisplay() != null && data.getDisplay().isValid(), "hologram-restored");
+        command("eic status"); command("eic clear");
+        later(3, () -> {
+            check(item.isDead(), "clear-after-restart");
+            getLogger().info("SMOKE ALL COMPLETE");
+            Bukkit.shutdown();
+        });
+    }
+
+    @FunctionalInterface private interface Checked { void run() throws Exception; }
+}

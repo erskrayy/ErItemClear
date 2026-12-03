@@ -1,0 +1,516 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :clean
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+
+> Task :compileTestJava
+Note: /home/erskrayy/Projects/ErItemClear/src/test/java/net/erskrayy/eritemclear/effect/SoundNamesTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/erskrayy/Projects/ErItemClear/src/test/java/net/erskrayy/eritemclear/PluginLifecycleTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+PluginLifecycleTest > invalidFirstConfigurationDisablesPluginWithoutStartingTasks() PASSED
+
+PluginLifecycleTest > actualPluginReloadAndDisablePreserveDropAndDeadline() PASSED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+CommandsTest > deniedCommandLeavesItemsAliveAndCompletionRespectsPermissions() PASSED
+
+CommandsTest > infoSeparatesEntitiesAndTotalItems() PASSED
+
+CommandsTest > invalidWorldDoesNotClearAnything() PASSED
+
+CommandsTest > clearIsBoundedCanBeCancelledAndDoesNotStartTwice() PASSED
+
+CommandsTest > successfulClearCountsStackItemsAndSkipsOtherWorlds() PASSED
+
+MigrationTest > invalidDiskReloadDoesNotMigrateOrPublishAnySettings() PASSED
+
+MigrationTest > legacyMigrationBacksUpOriginalAndKeepsUnknownKeysAndUserValues() PASSED
+
+MigrationTest > diskLoadPublishesOnlyAfterSuccessfulMigration() PASSED
+
+MigrationTest > migrationAddsCommandMessagesWhilePreservingLegacyUserTemplates() PASSED
+
+MigrationTest > diskLoadReadsStrictYamlAndLeavesSnapshotAndBrokenFileUntouched() PASSED
+
+MigrationTest > invalidConfigurationIsRejectedBeforeBackupOrRewrite() PASSED
+
+MigrationTest > failedBackupLeavesBothFileAndActiveSnapshotUnchanged() PASSED
+
+MigrationTest > versionTwoIsNotRewrittenAndOriginalBackupSurvivesRepeatedMigration() PASSED
+
+SettingsTest > commandDefaultsProvideEveryIntegrationMessage() PASSED
+
+SettingsTest > commandStatisticsDefaultsShowEntitiesAndStackItemsSeparately() PASSED
+
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [1] -1 PASSED
+
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [2] 0 PASSED
+
+SettingsTest > rejectsOutOfRangeLifetimeWithoutReplacingPreviousSettings(int) > [3] 604801 PASSED
+
+SettingsTest > actualYamlMaterialAliasesAreRejectedAfterNormalization() PASSED
+
+SettingsTest > successfulReloadDoesNotMutateOldSnapshotsOrRetainInputReferences() PASSED
+
+SettingsTest > returnedCollectionsCannotChangeTheActiveConfiguration() PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects nbt-exclusions = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects messages = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects update-check = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds = not-a-section PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.whitelist-mode = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects nbt-exclusions.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects update-check.enabled = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = 604801 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = 60 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects default-time = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = 604801 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = 60 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.STONE = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = 604801 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = 60 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds.world = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.max-active = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.max-active = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.max-active = 2147483647 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.max-active = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects holograms.max-active = 5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.batch-size = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.batch-size = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.batch-size = 2147483647 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.batch-size = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.batch-size = 5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.scan-chunks-per-tick = 0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.scan-chunks-per-tick = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.scan-chunks-per-tick = 2147483647 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.scan-chunks-per-tick = 1.5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects tracking.scan-chunks-per-tick = 5 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects excluded-worlds = not-a-list PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects excluded-worlds = [123] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.materials = not-a-list PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.materials = [123] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects nbt-exclusions.keys = not-a-list PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects nbt-exclusions.keys = [123] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects config-version = 3 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects config-version = 2 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials.NOT_A_MATERIAL = 60 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.materials = [NOT_A_MATERIAL] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials = {diamond=60, DIAMOND=90} PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds = {../escape=60} PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects excluded-worlds = [] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects excluded-worlds = [../escape] PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects hologram-format = 123 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects messages.info-total = true PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects messages.custom-response = {nested=value} PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.effect-type = EXPLOSION PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.particle = NO_SUCH_PARTICLE PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.sound = NO_SUCH_SOUND PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.volume = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.volume = NaN PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.volume = Infinity PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.volume = 1.0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.pitch = -1 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.pitch = NaN PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.pitch = Infinity PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.pitch = 1.0 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.volume = 17 PASSED
+
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects effects.pitch = 3 PASSED
+
+SettingsTest > rejectsBooleanStringsInsteadOfSilentlyUsingDefaults() PASSED
+
+SettingsTest > commandProgressAndStatusUseTheAgreedPlaceholders() PASSED
+
+SettingsTest > failedReloadPreservesEveryPreviouslyPublishedCollection() PASSED
+
+SettingsTest > emptyConfigurationProvidesCompatibleAndBoundedDefaults() PASSED
+
+SettingsTest > rejectsNumericStringsInsteadOfSilentlyUsingDefaults() PASSED
+
+SettingsTest > actualYamlWorldNameIsValidatedInsideTheWorldTimeSection() PASSED
+
+SettingsTest > validPdcKeysPreserveNamespaceAndPathWithoutAnArtificialLengthLimit() PASSED
+
+SettingsTest > existingUserMessageTemplatesKeepTheirOriginalPlaceholders() PASSED
+
+SettingsTest > validNewValuesMessagesAndCaseInsensitiveEffectEnumsAreApplied() PASSED
+
+SettingsTest > legacyResourceLoadsIncludingEmptyYamlSections() PASSED
+
+SettingsTest > materialNormalizationDoesNotDependOnProcessLocale() PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [1] missing_namespace PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [2] Bad:key PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [3] namespace: PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [4] :key PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [5] a:b:c PASSED
+
+SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [6] a:bad key PASSED
+
+EffectsTest > legacySoundNamePlaysByNamespacedKeyWithoutDependingOnSoundEnum() PASSED
+
+SoundNamesTest > legacyNamesResolveRegistryEntriesThatAreNotEnums() PASSED
+
+SoundNamesTest > everyLegacyEnumNameStillResolvesToItsOriginalMinecraftKey() PASSED
+
+FilterTest > stackPdcProtectsAnOtherwiseWhitelistedMaterial() PASSED
+
+FilterTest > materialBlacklistAndWhitelistHaveOppositeMeaning() PASSED
+
+FilterTest > materialLifetimeTakesPriorityOverWorldThenDefault() PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [1] unload-source PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [2] unload-target PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [3] shutdown PASSED
+
+ItemTrackerTest > displayCreationAndEffectsFailuresCannotPreventRemoval() PASSED
+
+ItemTrackerTest > mergeKeepsEarliestDeadlineAndSourceRemainder() PASSED
+
+ItemTrackerTest > hologramLimitNeverLimitsDeadlines() PASSED
+
+ItemTrackerTest > reloadPreservesDeadlineAppliesProtectionAndDisablesDisplays() PASSED
+
+ItemTrackerTest > partialPickupRetainsDeadlineAndRemainingStack() PASSED
+
+ItemTrackerTest > mergeWithoutActualTransferDoesNotPropagateIntoFollowingMerge() PASSED
+
+ItemTrackerTest > repeatedDiscoveryDoesNotExtendDeadlineOrCreateDisplay() PASSED
+
+ItemTrackerTest > mergeIsPersistedDuringUnloadEvenAfterTheChunkLoadedFlagClears() PASSED
+
+ItemTrackerTest > realEffectFailuresAreCountedAndConsoleWarningsAreThrottled() PASSED
+
+ItemTrackerTest > boundedBatchesEventuallyReachEveryItem() PASSED
+
+ItemTrackerTest > mergeChainWithinOneTickPreservesEarliestSourceDeadline() PASSED
+
+ItemTrackerTest > duplicateDeferredSpawnsCoalesceAndDeadItemsAreNotResurrected() PASSED
+
+ItemTrackerTest > unloadAndRestartPreserveOriginalDeadlineAndItems() PASSED
+
+ItemTrackerTest > oneSourceMergingIntoTwoTargetsPropagatesDeadlineToBoth() PASSED
+
+ItemTrackerTest > expiringSourceDoesNotTurnAnUnsuccessfulMergeIntoATransfer() PASSED
+
+PersistenceRegressionTest > discoveryPersistsDeadlineOnEntityWithoutChangingStack() PASSED
+
+ItemEventsTest > cancelledPickupKeepsDeadlineAndDisplay() PASSED
+
+ItemEventsTest > cancelledDespawnKeepsDeadlineAndDisplay() PASSED
+
+ItemEventsTest > cancelledMergeKeepsBothItems() PASSED
+
+UpdateAlertTest > failureClearsAvailableVersionAndAllowsRetry() PASSED
+
+UpdateAlertTest > newerStableVersionUsesPluginMetaAndNotifiesAnOnlineAdmin() PASSED
+
+UpdateAlertTest > developmentInstallationNeverSuggestsStableUpgrade() PASSED
+
+UpdateAlertTest > disablingCancelsOldRequestAndQueuedPlayerMessageAndCanBeReenabled() PASSED
+
+UpdateAlertTest > notificationUsesConfiguredTemplateWithLiteralVersionValues() PASSED
+
+UpdateAlertTest > permissionAndOnlineStateAreRecheckedAtDelivery() PASSED
+
+UpdateAlertTest > closeSuppressesCallbacksAndDelayedMessagesAndIsIdempotent() PASSED
+
+UpdateAlertTest > equalOlderPrereleaseAndInvalidTagsDoNotNotify() PASSED
+
+CleanerTest > nullDisplayMustNotCancelTheItemDeadline() PASSED
+
+CleanerTest > removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep() PASSED
+
+CleanerTest > transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved() PASSED
+
+CleanerTest > missingDisplayMustNotCancelTheItemDeadline() PASSED
+
+CleanerTest > removalListenerCanAddAnItemWithoutInvalidatingTheSweep() PASSED
+
+CleanerTest > removalListenerReplacementForTheSameIdIsNotDiscarded() PASSED
+
+CleanerTest > alreadyRemovedItemStillHasItsDisplayCleanedUp() PASSED
+
+CleanerTest > ordinaryCountdownAndRepeatedSweepsRemoveEachEntityOnce() PASSED
+
+CleanerTest > clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning() PASSED
+
+CleanerTest > brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover() PASSED
+
+CleanerTest > transientTextFailureMustNotAbandonTheItem() PASSED
+
+LoadedChunkScannerTest > chunkUnloadedAfterSnapshotIsNeverLoadedByScanner() PASSED
+
+LoadedChunkScannerTest > scanningOnlyLoadedChunksRestoresExistingDrops() PASSED
+
+GithubApiTest > concurrentSubscribersShareOneRequestAndReceiveOnlyOnDispatcher() PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 0 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 1 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 2 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 3 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 4 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 5 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 6 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 7 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 8 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 9 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 10 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 11 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 12 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 13 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 14 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 15 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 16 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 17 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 18 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 19 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 20 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 21 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 22 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 23 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 24 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 25 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 26 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 27 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 28 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 29 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 30 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 31 PASSED
+
+GithubApiTest > negativeOrInvalidRetryAfterUsesBoundedBackoff() PASSED
+
+GithubApiTest > closeCancelsFutureAndPendingRetryEvenIfCancelledTaskStillRuns() PASSED
+
+GithubApiTest > closeSuppressesAlreadyQueuedDeliveryEvenIfDispatcherRunsIt() PASSED
+
+GithubApiTest > aNewCheckDoesNotDiscardEarlierSubscribersAwaitingDelivery() PASSED
+
+GithubApiTest > malformedJsonAndInvalidReleaseObjectsAreTerminal() PASSED
+
+GithubApiTest > consumerExceptionMustNotCauseASecondDelivery() PASSED
+
+GithubApiTest > retryAfterSecondsAndHttpDateAreBoundedWithoutSleeping() PASSED
+
+GithubApiTest > validJsonEscapesLowercaseLiteralsAndWhitespaceAreAccepted() PASSED
+
+GithubApiTest > transientHttpAndIoFailuresRetryAtMostTwiceAndRecover() PASSED
+
+GithubApiTest > closeCancelsInFlightRequestAndIgnoresUncancellableLateCompletion() PASSED
+
+GithubApiTest > cancellationDiscardsQueuedDeliveryAndAllowsANewGeneration() PASSED
+
+GithubApiTest > notFoundIsTerminalAndAnotherCheckCanRecover() PASSED
+
+GithubApiTest > oversizedResponseAndNonIoFailureDoNotRetry() PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [1] \' PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [2] \
+ PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [3] \ PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [4] \	 PASSED
+
+GithubApiTest > retryBudgetEndsInExactlyOneErrorPerSubscriber() PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [1] True PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [2] TRUE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [3] tRuE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [4] False PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [5] FALSE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [6] fAlSe PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [7] Null PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [8] NULL PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [9] nUlL PASSED
+
+GithubApiTest > staleCompletionCannotFinishOrRetryTheNewGeneration() PASSED
+
+GithubApiTest > nonJsonJavaScriptSyntaxIsRejectedInsteadOfAcceptingAReleaseTag() PASSED
+
+HttpTransportTest > bodyLimitIsInBytesAndEnforcedForChunkedResponses() PASSED
+
+HttpTransportTest > cancellationPropagatesToHttpClientAndCancelsReadDeadline() PASSED
+
+HttpTransportTest > readDeadlineCancelsTheUnderlyingRequestWithoutWaitingForBody() PASSED
+
+HttpTransportTest > javaHttpClientReadsLatestObjectAndStatusHeadersFromLocalServer() PASSED
+
+HttpTransportTest > responseAtExactlyTheByteLimitIsAccepted() PASSED
+
+VersionTest > onlyStrictlyNewerStableReleasesNotifyStableInstallations() PASSED
+
+VersionTest > tagsWithinTheResponseLimitCannotExhaustTheParserStack() PASSED
+
+VersionTest > semverPrecedenceUsesNumericIdentifiersAndIgnoresBuildMetadata() PASSED
+
+VersionTest > invalidOrPartialVersionsAreRejectedWithoutThrowing() PASSED
+
+> Task :assemble
+> Task :check
+> Task :build
+
+[Incubating] Problems report is available at: file:///home/erskrayy/Projects/ErItemClear/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 11s
+6 actionable tasks: 6 executed

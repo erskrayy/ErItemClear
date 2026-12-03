@@ -1,0 +1,9 @@
+Artifact: build/libs/ErItemClear-2.0.0.jar
+SHA-256: 8634c9423b3f36776aeefe5ee7dd2511bafac9ddc3c325d1c188829d94383a92
+Bytes: 86454
+Required resources and production classes: PASS
+Java class version 65, no bundled test dependencies: PASS
+JUnit XML totals: {'tests': 242, 'failures': 0, 'errors': 0, 'skipped': 0}
+All 16 formerly tracked .gradle files remain on disk and are absent from Git index: PASS
+Repeated Gradle jar --rerun-tasks produced the same SHA-256: PASS
+No org.bukkit.Sound enum/class links in Settings/SoundNames/Effects bytecode: PASS

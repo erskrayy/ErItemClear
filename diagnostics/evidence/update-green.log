@@ -1,0 +1,108 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+VersionTest > onlyStrictlyNewerStableReleasesNotifyStableInstallations() PASSED
+
+VersionTest > tagsWithinTheResponseLimitCannotExhaustTheParserStack() PASSED
+
+VersionTest > semverPrecedenceUsesNumericIdentifiersAndIgnoresBuildMetadata() PASSED
+
+VersionTest > invalidOrPartialVersionsAreRejectedWithoutThrowing() PASSED
+
+UpdateAlertTest > failureClearsAvailableVersionAndAllowsRetry() PASSED
+
+UpdateAlertTest > newerStableVersionUsesPluginMetaAndNotifiesAnOnlineAdmin() PASSED
+
+UpdateAlertTest > developmentInstallationNeverSuggestsStableUpgrade() PASSED
+
+UpdateAlertTest > disablingCancelsOldRequestAndQueuedPlayerMessageAndCanBeReenabled() PASSED
+
+UpdateAlertTest > permissionAndOnlineStateAreRecheckedAtDelivery() PASSED
+
+UpdateAlertTest > closeSuppressesCallbacksAndDelayedMessagesAndIsIdempotent() PASSED
+
+UpdateAlertTest > equalOlderPrereleaseAndInvalidTagsDoNotNotify() PASSED
+
+CleanerTest > nullDisplayMustNotCancelTheItemDeadline() PASSED
+
+CleanerTest > removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep() PASSED
+
+CleanerTest > transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved() PASSED
+
+CleanerTest > missingDisplayMustNotCancelTheItemDeadline() PASSED
+
+CleanerTest > removalListenerCanAddAnItemWithoutInvalidatingTheSweep() PASSED
+
+CleanerTest > removalListenerReplacementForTheSameIdIsNotDiscarded() PASSED
+
+CleanerTest > alreadyRemovedItemStillHasItsDisplayCleanedUp() PASSED
+
+CleanerTest > ordinaryCountdownAndRepeatedSweepsRemoveEachEntityOnce() PASSED
+
+CleanerTest > clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning() PASSED
+
+CleanerTest > brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover() PASSED
+
+CleanerTest > transientTextFailureMustNotAbandonTheItem() PASSED
+
+GithubApiTest > concurrentSubscribersShareOneRequestAndReceiveOnlyOnDispatcher() PASSED
+
+GithubApiTest > negativeOrInvalidRetryAfterUsesBoundedBackoff() PASSED
+
+GithubApiTest > closeCancelsFutureAndPendingRetryEvenIfCancelledTaskStillRuns() PASSED
+
+GithubApiTest > closeSuppressesAlreadyQueuedDeliveryEvenIfDispatcherRunsIt() PASSED
+
+GithubApiTest > aNewCheckDoesNotDiscardEarlierSubscribersAwaitingDelivery() PASSED
+
+GithubApiTest > malformedJsonAndInvalidReleaseObjectsAreTerminal() PASSED
+
+GithubApiTest > consumerExceptionMustNotCauseASecondDelivery() PASSED
+
+GithubApiTest > retryAfterSecondsAndHttpDateAreBoundedWithoutSleeping() PASSED
+
+GithubApiTest > transientHttpAndIoFailuresRetryAtMostTwiceAndRecover() PASSED
+
+GithubApiTest > closeCancelsInFlightRequestAndIgnoresUncancellableLateCompletion() PASSED
+
+GithubApiTest > cancellationDiscardsQueuedDeliveryAndAllowsANewGeneration() PASSED
+
+GithubApiTest > notFoundIsTerminalAndAnotherCheckCanRecover() PASSED
+
+GithubApiTest > oversizedResponseAndNonIoFailureDoNotRetry() PASSED
+
+GithubApiTest > retryBudgetEndsInExactlyOneErrorPerSubscriber() PASSED
+
+GithubApiTest > staleCompletionCannotFinishOrRetryTheNewGeneration() PASSED
+
+GithubApiTest > nonJsonJavaScriptSyntaxIsRejectedInsteadOfAcceptingAReleaseTag() PASSED
+
+HttpTransportTest > bodyLimitIsInBytesAndEnforcedForChunkedResponses() PASSED
+
+HttpTransportTest > cancellationPropagatesToHttpClientAndCancelsReadDeadline() PASSED
+
+HttpTransportTest > readDeadlineCancelsTheUnderlyingRequestWithoutWaitingForBody() PASSED
+
+HttpTransportTest > javaHttpClientReadsLatestObjectAndStatusHeadersFromLocalServer() PASSED
+
+HttpTransportTest > responseAtExactlyTheByteLimitIsAccepted() PASSED
+
+BUILD SUCCESSFUL in 6s
+4 actionable tasks: 2 executed, 2 up-to-date
+
+JUnit XML verification:
+net.erskrayy.eritemclear.service.UpdateAlertTest: tests=7, failures=0, errors=0, skipped=0
+net.erskrayy.eritemclear.task.CleanerTest: tests=11, failures=0, errors=0, skipped=0
+net.erskrayy.eritemclear.update.GithubApiTest: tests=16, failures=0, errors=0, skipped=0
+net.erskrayy.eritemclear.update.HttpTransportTest: tests=5, failures=0, errors=0, skipped=0
+net.erskrayy.eritemclear.update.VersionTest: tests=4, failures=0, errors=0, skipped=0
+TOTAL: tests=43, failures=0, errors=0, skipped=0

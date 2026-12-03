@@ -1,0 +1,22 @@
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parent
+for phase, marker in [(1, 'SMOKE PHASE1 COMPLETE'), (2, 'SMOKE ALL COMPLETE')]:
+    log = root / f'smoke-phase{phase}.log'
+    with log.open('w') as output:
+        try:
+            result = subprocess.run(['bash', 'start.sh'], cwd=root, stdout=output,
+                                    stderr=subprocess.STDOUT, timeout=150)
+        except subprocess.TimeoutExpired:
+            print(f'FAIL phase {phase}: server timeout; see {log}', flush=True)
+            sys.exit(1)
+    text = log.read_text()
+    for line in text.splitlines():
+        if 'SMOKE ' in line or 'ERROR' in line or 'Exception' in line:
+            print(line, flush=True)
+    if result.returncode or marker not in text or 'SMOKE FAIL' in text or '[erItemClear] Error' in text:
+        print(f'FAIL phase {phase}: see {log}', flush=True)
+        sys.exit(1)
+print('PASS: both real Paper lifecycle phases completed', flush=True)
