@@ -175,8 +175,9 @@ public class GithubApi implements AutoCloseable {
                 throw new IllegalArgumentException("GitHub response exceeds 64 KiB or has no body");
             }
             JsonElement document;
-            // JsonParser enables lenient parsing even on older Gson shipped with Paper 1.21.1.
-            // Reading the adapter directly preserves JsonReader's strict default.
+            // Older Gson's non-lenient reader still accepts non-JSON literals and string syntax.
+            validateJsonLexemes(response.body());
+            // Read the adapter directly: JsonParser would enable further lenient syntax.
             try (JsonReader reader = new JsonReader(new StringReader(response.body()))) {
                 document = JSON.read(reader);
                 if (reader.peek() != JsonToken.END_DOCUMENT) {
@@ -194,6 +195,41 @@ public class GithubApi implements AutoCloseable {
             return;
         }
         finish(check, latest, null);
+    }
+
+    /** Complements JsonReader's structural validation on Gson shipped with Paper 1.21.1. */
+    private static void validateJsonLexemes(String body) {
+        boolean quoted = false;
+        for (int index = 0; index < body.length(); index++) {
+            char character = body.charAt(index);
+            if (quoted) {
+                if (character < 0x20) {
+                    throw new IllegalArgumentException("Unescaped control character in JSON string");
+                }
+                if (character == '\\') {
+                    if (++index >= body.length() || "\"\\/bfnrtu".indexOf(body.charAt(index)) < 0) {
+                        throw new IllegalArgumentException("Invalid JSON string escape");
+                    }
+                } else if (character == '"') {
+                    quoted = false;
+                }
+            } else if (character == '"') {
+                quoted = true;
+            } else {
+                String literal = switch (character) {
+                    case 't', 'T' -> "true";
+                    case 'f', 'F' -> "false";
+                    case 'n', 'N' -> "null";
+                    default -> null;
+                };
+                if (literal != null) {
+                    if (!body.startsWith(literal, index)) {
+                        throw new IllegalArgumentException("JSON literals must be lowercase");
+                    }
+                    index += literal.length() - 1;
+                }
+            }
+        }
     }
 
     private void scheduleRetry(Check check, Duration delay) {

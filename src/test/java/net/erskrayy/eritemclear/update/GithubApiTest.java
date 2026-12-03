@@ -2,6 +2,9 @@ package net.erskrayy.eritemclear.update;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
 import java.net.URI;
@@ -14,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -90,6 +94,67 @@ class GithubApiTest {
             assertEquals(List.of("error"), received, body);
             assertEquals(0, retries.pending());
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"True", "TRUE", "tRuE", "False", "FALSE", "fAlSe", "Null", "NULL", "nUlL"})
+    void nonLowercaseJsonLiteralsAreTerminal(String literal) {
+        List<String> received = new ArrayList<>();
+        api.getLatestVersion(received::add);
+        transport.complete(200, "{\"tag_name\":\"2.1.0\",\"draft\":" + literal + "}");
+        assertTrue(received.isEmpty());
+        dispatcher.runNext();
+        assertEquals(List.of("error"), received);
+        assertEquals("error", api.getStatus());
+        assertEquals(0, retries.pending());
+        assertEquals(1, warnings.size());
+    }
+
+    @ParameterizedTest(name = "raw control character {0}")
+    @MethodSource("unescapedControlCharacters")
+    void unescapedControlCharactersInJsonStringsAreTerminal(int character) {
+        List<String> received = new ArrayList<>();
+        api.getLatestVersion(received::add);
+        transport.complete(200, "{\"tag_name\":\"2.1.0\",\"name\":\"one" + (char) character + "two\"}");
+        assertTrue(received.isEmpty());
+        dispatcher.runNext();
+        assertEquals(List.of("error"), received);
+        assertEquals("error", api.getStatus());
+        assertEquals(0, retries.pending());
+        assertEquals(1, warnings.size());
+    }
+
+    static IntStream unescapedControlCharacters() {
+        return IntStream.range(0, 0x20);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"\\'", "\\\n", "\\\r", "\\\t"})
+    void nonJsonStringEscapesAreTerminal(String escape) {
+        List<String> received = new ArrayList<>();
+        api.getLatestVersion(received::add);
+        transport.complete(200, "{\"tag_name\":\"2.1.0\",\"name\":\"one" + escape + "two\"}");
+        dispatcher.runNext();
+        assertEquals(List.of("error"), received);
+        assertEquals(0, retries.pending());
+    }
+
+    @Test
+    void validJsonEscapesLowercaseLiteralsAndWhitespaceAreAccepted() {
+        StringBuilder controls = new StringBuilder();
+        for (int character = 0; character < 0x20; character++) {
+            controls.append(String.format("\\u%04x", character));
+        }
+        List<String> received = new ArrayList<>();
+        api.getLatestVersion(received::add);
+        transport.complete(200, "{\r\n\t\"tag_name\":\"2.1.0\",\"draft\":true,\"prerelease\":false,"
+                + "\"metadata\":{\"empty\":null,\"number\":-1.25E+6,"
+                + "\"name\":\"True FALSE Null \\\" \\\\ \\/ \\b\\f\\n\\r\\t" + controls + "\"}}");
+        dispatcher.runNext();
+        assertEquals(List.of("2.1.0"), received);
+        assertEquals("success", api.getStatus());
+        assertEquals(0, retries.pending());
+        assertTrue(warnings.isEmpty());
     }
 
     @Test

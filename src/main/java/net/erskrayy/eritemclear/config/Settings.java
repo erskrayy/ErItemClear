@@ -1,10 +1,10 @@
 package net.erskrayy.eritemclear.config;
 
 import net.erskrayy.eritemclear.BetterItemClear;
+import net.erskrayy.eritemclear.effect.SoundNames;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -125,7 +125,13 @@ public class Settings {
             throw new ConfigurationException("effects.effect-type", "ожидается PARTICLE, SOUND или BOTH");
         }
         String particle = cfg.enumName("effects.particle", "CLOUD", Particle.class);
-        String sound = cfg.enumName("effects.sound", "ENTITY_ITEM_PICKUP", Sound.class);
+        String sound = cfg.string("effects.sound", "ENTITY_ITEM_PICKUP").toUpperCase(Locale.ROOT);
+        String soundKey;
+        try {
+            soundKey = SoundNames.resolve(sound).toString();
+        } catch (IllegalArgumentException ex) {
+            throw new ConfigurationException("effects.sound", ex.getMessage());
+        }
         float volume = cfg.decimal("effects.volume", 1, 0, 16);
         float pitch = cfg.decimal("effects.pitch", 1, 0, 2);
         boolean hologramsEnabled = cfg.bool("holograms.enabled", true);
@@ -150,7 +156,7 @@ public class Settings {
         }
         return new Snapshot(defaultTime, hologramFormat, customEnabled, Map.copyOf(customTimes),
                 worldTimesEnabled, Map.copyOf(worldTimes), exclusionsEnabled, whitelistMode, Set.copyOf(excludedMaterials),
-                nbtEnabled, List.copyOf(nbtKeys), effectsEnabled, effectType, particle, sound, volume, pitch,
+                nbtEnabled, List.copyOf(nbtKeys), effectsEnabled, effectType, particle, sound, soundKey, volume, pitch,
                 hologramsEnabled, maxHolograms, batchSize, scanChunks, Set.copyOf(excludedWorlds), updateEnabled,
                 Map.copyOf(messages));
     }
@@ -274,7 +280,7 @@ public class Settings {
                     boolean worldTimesEnabled, Map<String, Integer> worldTimes, boolean exclusionsEnabled,
                     boolean whitelistMode, Set<String> excludedMaterials, boolean nbtExclusionsEnabled,
                     List<NamespacedKey> nbtExclusionKeys, boolean effectsEnabled, String effectType, String particle,
-                    String sound, float volume, float pitch, boolean hologramsEnabled, int maxHolograms,
+                    String sound, String soundKey, float volume, float pitch, boolean hologramsEnabled, int maxHolograms,
                     int batchSize, int scanChunksPerTick, Set<String> excludedWorlds, boolean updateCheckEnabled,
                     Map<String, String> messages) { }
 
@@ -302,6 +308,7 @@ public class Settings {
     public String getEffectType() { return snapshot.effectType(); }
     public String getParticle() { return snapshot.particle(); }
     public String getSound() { return snapshot.sound(); }
+    public String getSoundKey() { return snapshot.soundKey(); }
     public float getVolume() { return snapshot.volume(); }
     public float getPitch() { return snapshot.pitch(); }
     public boolean getHologramsEnabled() { return snapshot.hologramsEnabled(); }

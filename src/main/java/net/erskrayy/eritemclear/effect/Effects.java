@@ -3,7 +3,6 @@ package net.erskrayy.eritemclear.effect;
 import net.erskrayy.eritemclear.config.Settings;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.entity.Item;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -29,8 +28,7 @@ public class Effects {
         }
 
         if (wantsSound) {
-            Sound s = Sound.valueOf(settings.getSound());
-            item.getWorld().playSound(loc, s, settings.getVolume(), settings.getPitch());
+            item.getWorld().playSound(loc, settings.getSoundKey(), settings.getVolume(), settings.getPitch());
         }
     }
 }

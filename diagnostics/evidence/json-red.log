@@ -1,0 +1,66 @@
+RED: isolated javac + JUnit Platform, Java 21, Gson 2.10.1; production code unchanged.
+src/main/java/net/erskrayy/eritemclear/update/GithubApi.java SHA256=e6a1a4f611be029fa4e4bf0107d85f54d452d14956136fe2842be3e9b7ecd158
+src/test/java/net/erskrayy/eritemclear/update/GithubApiTest.java SHA256=a55b4dd8117d180768678a4761b434613fb2c59a632ef8b3502b4721f796dba8
+Compile: javac --release 21 -proc:none -encoding UTF-8 -cp <existing main classes + cached dependency jars> -d /tmp/opencode/eritemclear-json-red-vvpll_04 GithubApi.java GithubApiTest.java
+Run: JUnit Platform selects GithubApiTest; isolated classes precede existing classes.
+->  ->  ->  ->  ->  ->  Gson runtime: file:/home/erskrayy/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar
+->  ->  ->  ->  ->  ->  
+Test run finished after 286 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        62 tests found           ]
+[         0 tests skipped         ]
+[        62 tests started         ]
+[         0 tests aborted         ]
+[        19 tests successful      ]
+[        43 tests failed          ]
+
+->  raw control character 0: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 1: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 2: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 3: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 4: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 5: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 6: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 7: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 8: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 9: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 10: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 11: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 12: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 13: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 14: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 15: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 16: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 17: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 18: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 19: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 20: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 21: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 22: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 23: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 24: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 25: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 26: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 27: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 28: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 29: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 30: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+raw control character 31: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[1] \': org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[2] \
+: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[1] True: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[2] TRUE: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[3] tRuE: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[4] False: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[5] FALSE: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[6] fAlSe: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[7] Null: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[8] NULL: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+[9] nUlL: org.opentest4j.AssertionFailedError: expected: <[error]> but was: <[2.1.0]>
+->  Process exit code: 1

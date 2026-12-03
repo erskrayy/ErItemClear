@@ -7,6 +7,9 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemMergeEvent;
 import net.erskrayy.eritemclear.listener.ItemEvents;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.bukkit.persistence.PersistentDataType;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -84,6 +87,67 @@ class ItemTrackerTest extends ItemTestSupport {
         tracker.tick();
         assertEquals(deadline, tracker.get(first.getUniqueId()).getExpiresAt());
         assertEquals(deadline, tracker.get(second.getUniqueId()).getExpiresAt());
+    }
+
+    @Test void mergeChainWithinOneTickPreservesEarliestSourceDeadline() {
+        var first = item(); var middle = item(); var last = item();
+        track(first, 2); track(middle, 30); track(last, 60);
+        tracker.merge(first, middle);
+        var stack = middle.getItemStack(); stack.setAmount(2); middle.setItemStack(stack); first.remove();
+        tracker.merge(middle, last);
+        stack = last.getItemStack(); stack.setAmount(3); last.setItemStack(stack); middle.remove();
+        tracker.tick();
+        assertEquals(1_002_000L, tracker.get(last.getUniqueId()).getExpiresAt());
+        clock.advance(2000); tracker.tick(); assertTrue(last.isDead());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"unload-source", "unload-target", "shutdown"})
+    void successfulMergeIsPersistedBeforePendingWorkIsReleased(String boundary) {
+        var source = item(); var target = item(); track(source, 2); track(target, 60);
+        tracker.merge(source, target);
+        var stack = target.getItemStack(); stack.setAmount(2); target.setItemStack(stack); source.remove();
+        switch (boundary) {
+            case "unload-source" -> tracker.unload(source);
+            case "unload-target" -> tracker.unload(target);
+            case "shutdown" -> tracker.close();
+        }
+        assertEquals(1_002_000L, target.getPersistentDataContainer().get(ItemTracker.DEADLINE_KEY, PersistentDataType.LONG));
+        tracker.close(); clock.advance(3000);
+        tracker = new ItemTracker(plugin, settings, clock, hologram, effects);
+        tracker.track(target); tracker.tick(); assertTrue(target.isDead());
+    }
+
+    @Test void mergeWithoutActualTransferDoesNotPropagateIntoFollowingMerge() {
+        var first = item(); var middle = item(); var last = item();
+        track(first, 2); track(middle, 30); track(last, 60);
+        tracker.merge(first, middle); // No vanilla mutation: a later listener prevented it.
+        tracker.merge(middle, last);
+        var stack = last.getItemStack(); stack.setAmount(2); last.setItemStack(stack); middle.remove();
+        tracker.tick();
+        assertEquals(1_030_000L, tracker.get(last.getUniqueId()).getExpiresAt());
+        assertEquals(1_002_000L, tracker.get(first.getUniqueId()).getExpiresAt());
+    }
+
+    @Test void expiringSourceDoesNotTurnAnUnsuccessfulMergeIntoATransfer() {
+        var source = item(); var target = item(); track(source, 2); track(target, 60);
+        tracker.merge(source, target); // A later listener prevented vanilla's transfer.
+        clock.advance(2000); tracker.tick();
+        assertTrue(source.isDead());
+        assertEquals(1_060_000L, tracker.get(target.getUniqueId()).getExpiresAt());
+        assertFalse(target.isDead());
+    }
+
+    @Test void mergeIsPersistedDuringUnloadEvenAfterTheChunkLoadedFlagClears() {
+        var source = item(); var target = spy(item()); track(source, 2); track(target, 60);
+        tracker.merge(source, target);
+        var stack = target.getItemStack(); stack.setAmount(2); target.setItemStack(stack); source.remove();
+        var unloadingWorld = spy(world);
+        doReturn(false).when(unloadingWorld).isChunkLoaded(anyInt(), anyInt());
+        doReturn(unloadingWorld).when(target).getWorld();
+        tracker.unload(target);
+        assertEquals(1_002_000L, target.getPersistentDataContainer().get(ItemTracker.DEADLINE_KEY, PersistentDataType.LONG));
+        verify(unloadingWorld, never()).getChunkAt(anyInt(), anyInt());
     }
 
     @Test void reloadPreservesDeadlineAppliesProtectionAndDisablesDisplays() {

@@ -26,6 +26,7 @@ public final class ItemTracker implements AutoCloseable {
     private final Deque<Token> rotation = new ArrayDeque<>();
     private final Map<UUID, Item> pending = new LinkedHashMap<>();
     private final Map<MergeKey, Merge> merges = new LinkedHashMap<>();
+    private final Map<UUID, Set<MergeKey>> mergeLinks = new HashMap<>();
     private long generation;
     private int displays;
     private long errors;
@@ -76,13 +77,63 @@ public final class ItemTracker implements AutoCloseable {
 
     public void merge(Item source, Item target) {
         if (closed) return;
+        // Previous transfers involving either entity have already happened by
+        // the time vanilla starts another merge. Persist them before capturing
+        // this edge, including A -> B -> C chains within the same server tick.
+        settleRelatedMerges(source.getUniqueId(), true);
+        settleRelatedMerges(target.getUniqueId(), true);
         // Deadlines are captured before vanilla mutates/removes the source.
         long earliest = Math.min(deadline(source), deadline(target));
         MergeKey key = new MergeKey(source.getUniqueId(), target.getUniqueId());
-        Merge previous = merges.get(key);
-        if (previous != null) earliest = Math.min(earliest, previous.deadline);
-        merges.put(key, new Merge(source, target, source.getItemStack().getAmount(),
+        enqueueMerge(key, new Merge(source, target, source.getItemStack().getAmount(),
                 target.getItemStack().getAmount(), earliest));
+    }
+
+    private void enqueueMerge(MergeKey key, Merge merge) {
+        merges.put(key, merge);
+        mergeLinks.computeIfAbsent(key.source, ignored -> new LinkedHashSet<>()).add(key);
+        mergeLinks.computeIfAbsent(key.target, ignored -> new LinkedHashSet<>()).add(key);
+    }
+
+    private void settleRelatedMerges(UUID id, boolean retry) {
+        Set<MergeKey> related = mergeLinks.get(id);
+        if (related == null) return;
+        for (MergeKey key : List.copyOf(related)) settleMerge(key, retry);
+    }
+
+    private void unlinkMerge(UUID id, MergeKey key) {
+        Set<MergeKey> related = mergeLinks.get(id);
+        if (related != null) {
+            related.remove(key);
+            if (related.isEmpty()) mergeLinks.remove(id);
+        }
+    }
+
+    private void settleMerge(MergeKey key, boolean retry) {
+        Merge merge = merges.remove(key);
+        if (merge == null) return;
+        unlinkMerge(key.source, key); unlinkMerge(key.target, key);
+        try {
+            Item source = merge.source;
+            Item target = merge.target;
+            if (!target.isDead() && target.isValid()
+                    && (source.isDead() || source.getItemStack().getAmount() < merge.sourceAmount
+                    || target.getItemStack().getAmount() > merge.targetAmount)) {
+                if (filter.isExcluded(target)) protect(target);
+                else {
+                    long deadline = Math.min(merge.deadline, deadline(target));
+                    // The unload event still exposes PDC even when the chunk's
+                    // loaded flag is already false. Do not load or render it.
+                    target.getPersistentDataContainer().set(DEADLINE_KEY, PersistentDataType.LONG, deadline);
+                    TrackedItem data = items.get(target.getUniqueId());
+                    if (data != null) data.shortenDeadline(deadline);
+                }
+            }
+            defer(source); defer(target);
+        } catch (Exception ex) {
+            failed("объединение предметов", ex);
+            if (retry && !closed) enqueueMerge(key, merge);
+        }
     }
 
     private long deadline(Item item) {
@@ -99,6 +150,14 @@ public final class ItemTracker implements AutoCloseable {
         int budget = settings.getBatchSize();
         // Capture this tick's work before callbacks can enqueue further entities.
         int count = Math.min(budget, rotation.size());
+        List<MergeKey> mergeBatch = new ArrayList<>(Math.min(budget, merges.size()));
+        for (MergeKey key : merges.keySet()) {
+            if (mergeBatch.size() == budget) break;
+            mergeBatch.add(key);
+        }
+        // Confirm vanilla transfers before our own expiry removals can change
+        // the evidence used to distinguish success from a prevented merge.
+        for (MergeKey key : mergeBatch) settleMerge(key, true);
         for (int i = 0; i < count; i++) {
             Token token = rotation.pollFirst();
             if (token == null) break;
@@ -106,23 +165,6 @@ public final class ItemTracker implements AutoCloseable {
             if (data == null || data.getGeneration() != token.generation) continue;
             try { process(data); } catch (Exception ex) { failed("очистка предмета", ex); }
             if (items.get(token.id) == data) rotation.addLast(token);
-        }
-        for (Merge merge : take(merges, budget)) {
-            try {
-                Item source = merge.source;
-                Item target = merge.target;
-                if (!target.isDead() && target.isValid() && loaded(target)
-                        && (source.isDead() || source.getItemStack().getAmount() < merge.sourceAmount
-                        || target.getItemStack().getAmount() > merge.targetAmount)) {
-                    track(target);
-                    TrackedItem data = items.get(target.getUniqueId());
-                    if (data != null) {
-                        data.shortenDeadline(merge.deadline);
-                        target.getPersistentDataContainer().set(DEADLINE_KEY, PersistentDataType.LONG, data.getExpiresAt());
-                    }
-                }
-                track(source);
-            } catch (Exception ex) { failed("объединение предметов", ex); }
         }
         for (Item item : take(pending, budget)) track(item);
         lastTickNanos = System.nanoTime() - started;
@@ -159,6 +201,7 @@ public final class ItemTracker implements AutoCloseable {
 
     private Removal remove(TrackedItem data, boolean automatic) {
         Item item = data.getItem();
+        settleRelatedMerges(item.getUniqueId(), true);
         int amount = item.getItemStack().getAmount();
         if (automatic && !data.effectsPlayed()) {
             data.markEffectsPlayed();
@@ -219,12 +262,12 @@ public final class ItemTracker implements AutoCloseable {
 
     public void unload(Item item) {
         UUID id = item.getUniqueId();
+        settleRelatedMerges(id, false);
         TrackedItem data = items.remove(id);
         removeDisplay(data);
         // Do not retain an unloading entity even if cosmetic cleanup fails.
         if (data != null && data.getDisplay() != null) { data.setDisplay(null); displays--; }
         pending.remove(id);
-        merges.keySet().removeIf(key -> key.source.equals(id) || key.target.equals(id));
     }
 
     public void reload() {
@@ -265,8 +308,9 @@ public final class ItemTracker implements AutoCloseable {
     @Override public void close() {
         if (closed) return;
         closed = true;
+        for (MergeKey key : List.copyOf(merges.keySet())) settleMerge(key, false);
         for (TrackedItem data : snapshot()) removeDisplay(data);
-        items.clear(); rotation.clear(); pending.clear(); merges.clear(); displays = 0;
+        items.clear(); rotation.clear(); pending.clear(); merges.clear(); mergeLinks.clear(); displays = 0;
     }
 
     public record Removal(int entities, int items, int failures) {

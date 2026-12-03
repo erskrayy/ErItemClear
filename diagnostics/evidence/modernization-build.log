@@ -7,18 +7,23 @@ Daemon will be stopped at the end of the build
 > Task :jar
 
 > Task :compileTestJava
+Note: /home/erskrayy/Projects/ErItemClear/src/test/java/net/erskrayy/eritemclear/effect/SoundNamesTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 Note: /home/erskrayy/Projects/ErItemClear/src/test/java/net/erskrayy/eritemclear/PluginLifecycleTest.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 
 > Task :processTestResources NO-SOURCE
 > Task :testClasses
-OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 
 > Task :test
 
 PluginLifecycleTest > invalidFirstConfigurationDisablesPluginWithoutStartingTasks() PASSED
 
 PluginLifecycleTest > actualPluginReloadAndDisablePreserveDropAndDeadline() PASSED
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
 
 CommandsTest > deniedCommandLeavesItemsAliveAndCompletionRespectsPermissions() PASSED
 
@@ -186,7 +191,7 @@ SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejec
 
 SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects exclusions.materials = [NOT_A_MATERIAL] PASSED
 
-SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials = {DIAMOND=90, diamond=60} PASSED
+SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects clear-custom.materials = {diamond=60, DIAMOND=90} PASSED
 
 SettingsTest > validationReportsPathAndPreservesSnapshot(String, Object) > rejects world-times.worlds = {../escape=60} PASSED
 
@@ -260,11 +265,23 @@ SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [5] a
 
 SettingsTest > rejectsMalformedPdcKeysEvenWhenExclusionsDisabled(String) > [6] a:bad key PASSED
 
+EffectsTest > legacySoundNamePlaysByNamespacedKeyWithoutDependingOnSoundEnum() PASSED
+
+SoundNamesTest > legacyNamesResolveRegistryEntriesThatAreNotEnums() PASSED
+
+SoundNamesTest > everyLegacyEnumNameStillResolvesToItsOriginalMinecraftKey() PASSED
+
 FilterTest > stackPdcProtectsAnOtherwiseWhitelistedMaterial() PASSED
 
 FilterTest > materialBlacklistAndWhitelistHaveOppositeMeaning() PASSED
 
 FilterTest > materialLifetimeTakesPriorityOverWorldThenDefault() PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [1] unload-source PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [2] unload-target PASSED
+
+ItemTrackerTest > successfulMergeIsPersistedBeforePendingWorkIsReleased(String) > [3] shutdown PASSED
 
 ItemTrackerTest > displayCreationAndEffectsFailuresCannotPreventRemoval() PASSED
 
@@ -276,17 +293,25 @@ ItemTrackerTest > reloadPreservesDeadlineAppliesProtectionAndDisablesDisplays() 
 
 ItemTrackerTest > partialPickupRetainsDeadlineAndRemainingStack() PASSED
 
+ItemTrackerTest > mergeWithoutActualTransferDoesNotPropagateIntoFollowingMerge() PASSED
+
 ItemTrackerTest > repeatedDiscoveryDoesNotExtendDeadlineOrCreateDisplay() PASSED
+
+ItemTrackerTest > mergeIsPersistedDuringUnloadEvenAfterTheChunkLoadedFlagClears() PASSED
 
 ItemTrackerTest > realEffectFailuresAreCountedAndConsoleWarningsAreThrottled() PASSED
 
 ItemTrackerTest > boundedBatchesEventuallyReachEveryItem() PASSED
+
+ItemTrackerTest > mergeChainWithinOneTickPreservesEarliestSourceDeadline() PASSED
 
 ItemTrackerTest > duplicateDeferredSpawnsCoalesceAndDeadItemsAreNotResurrected() PASSED
 
 ItemTrackerTest > unloadAndRestartPreserveOriginalDeadlineAndItems() PASSED
 
 ItemTrackerTest > oneSourceMergingIntoTwoTargetsPropagatesDeadlineToBoth() PASSED
+
+ItemTrackerTest > expiringSourceDoesNotTurnAnUnsuccessfulMergeIntoATransfer() PASSED
 
 PersistenceRegressionTest > discoveryPersistsDeadlineOnEntityWithoutChangingStack() PASSED
 
@@ -340,6 +365,70 @@ LoadedChunkScannerTest > scanningOnlyLoadedChunksRestoresExistingDrops() PASSED
 
 GithubApiTest > concurrentSubscribersShareOneRequestAndReceiveOnlyOnDispatcher() PASSED
 
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 0 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 1 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 2 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 3 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 4 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 5 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 6 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 7 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 8 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 9 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 10 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 11 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 12 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 13 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 14 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 15 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 16 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 17 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 18 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 19 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 20 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 21 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 22 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 23 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 24 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 25 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 26 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 27 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 28 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 29 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 30 PASSED
+
+GithubApiTest > unescapedControlCharactersInJsonStringsAreTerminal(int) > raw control character 31 PASSED
+
 GithubApiTest > negativeOrInvalidRetryAfterUsesBoundedBackoff() PASSED
 
 GithubApiTest > closeCancelsFutureAndPendingRetryEvenIfCancelledTaskStillRuns() PASSED
@@ -354,6 +443,8 @@ GithubApiTest > consumerExceptionMustNotCauseASecondDelivery() PASSED
 
 GithubApiTest > retryAfterSecondsAndHttpDateAreBoundedWithoutSleeping() PASSED
 
+GithubApiTest > validJsonEscapesLowercaseLiteralsAndWhitespaceAreAccepted() PASSED
+
 GithubApiTest > transientHttpAndIoFailuresRetryAtMostTwiceAndRecover() PASSED
 
 GithubApiTest > closeCancelsInFlightRequestAndIgnoresUncancellableLateCompletion() PASSED
@@ -364,7 +455,34 @@ GithubApiTest > notFoundIsTerminalAndAnotherCheckCanRecover() PASSED
 
 GithubApiTest > oversizedResponseAndNonIoFailureDoNotRetry() PASSED
 
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [1] \' PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [2] \
+ PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [3] \ PASSED
+
+GithubApiTest > nonJsonStringEscapesAreTerminal(String) > [4] \	 PASSED
+
 GithubApiTest > retryBudgetEndsInExactlyOneErrorPerSubscriber() PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [1] True PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [2] TRUE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [3] tRuE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [4] False PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [5] FALSE PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [6] fAlSe PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [7] Null PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [8] NULL PASSED
+
+GithubApiTest > nonLowercaseJsonLiteralsAreTerminal(String) > [9] nUlL PASSED
 
 GithubApiTest > staleCompletionCannotFinishOrRetryTheNewGeneration() PASSED
 
@@ -394,5 +512,5 @@ VersionTest > invalidOrPartialVersionsAreRejectedWithoutThrowing() PASSED
 
 [Incubating] Problems report is available at: file:///home/erskrayy/Projects/ErItemClear/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 9s
+BUILD SUCCESSFUL in 11s
 6 actionable tasks: 6 executed

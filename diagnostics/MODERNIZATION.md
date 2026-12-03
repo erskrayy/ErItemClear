@@ -14,7 +14,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew \
   --project-cache-dir /tmp/opencode/eritemclear-gradle clean test build
 ```
 
-Фактический результат: **BUILD SUCCESSFUL**, **186 tests, 0 failures,
+Фактический результат после замечаний ревью: **BUILD SUCCESSFUL**, **242 tests, 0 failures,
 0 errors, 0 skipped**. Полный вывод: [modernization-build.log](evidence/modernization-build.log).
 JUnit XML и HTML находятся в `build/test-results/test` и `build/reports/tests/test`.
 Отдельный каталог кеша использован, чтобы сохранить прежние локальные `.gradle`.
@@ -35,9 +35,13 @@ SHA-256 дистрибутива Gradle 8.14.3; `gradlew` исполняемый
 | Отменённые pickup/merge/despawn | 3 падения; [events-red.log](evidence/events-red.log) | 3 проверки `ItemEventsTest` проходят |
 | Срок в PDC сущности Item | 1 падение; [persistence-red.log](evidence/persistence-red.log) | `PersistenceRegressionTest` проходит |
 | Атомарные настройки и миграция | 14 падений; [settings-red.log](evidence/settings-red.log) | 107 случаев `SettingsTest` и 8 `MigrationTest` проходят |
-| Однократный callback, строгий JSON, SemVer | Исходные отказы; [update-red.log](evidence/update-red.log) | 16 `GithubApiTest`, 5 `HttpTransportTest`, 4 `VersionTest`, 8 `UpdateAlertTest` проходят |
+| Однократный callback, строгий JSON, SemVer | Исходные отказы; [update-red.log](evidence/update-red.log) | 62 случая `GithubApiTest`, 5 `HttpTransportTest`, 4 `VersionTest`, 8 `UpdateAlertTest` проходят |
 | Один источник merge в две цели и настраиваемое уведомление | 2 падения; [integration-edge-red.log](evidence/integration-edge-red.log) | Обе регрессии проходят |
 | Ошибка настоящего Effects не попадала в статистику/ограничитель журнала | 1 падение; [effects-red.log](evidence/effects-red.log) | Ошибки двух предметов учитываются, предупреждение выводится одно |
+| Цепочка merge за тик и unload/shutdown перед сверкой | 4 падения; [merge-review-red.log](evidence/merge-review-red.log) | Срок сохраняется в цепочке и во всех трёх границах освобождения состояния |
+| Просроченный источник создавал ложное подтверждение предотвращённого merge | 1 падение; [merge-expiry-red.log](evidence/merge-expiry-red.log) | Сверка предшествует собственному удалению, срок цели сохраняется |
+| Enum-зависимость Sound несовместима с поздними 1.21.x | Настоящий API 1.21.11: [sound-api-red.log](evidence/sound-api-red.log); поведенческая регрессия [sound-red.log](evidence/sound-red.log) | Реестр и строковый ключ; все старые имена, обычные Keyed-объекты и [API 1.21.11](evidence/sound-api-green.log) проходят |
+| Старый Gson принимал нарушения JSON | 43 падения; [json-red.log](evidence/json-red.log) | Добавлено 46 случаев; отдельно проверены Gson 2.10.1/2.11.0 в [json-green.log](evidence/json-green.log) |
 
 Изолированные GREEN-логи конфигурации/обновлений относятся к их отдельным
 worktree на промежуточном API. Итоговый общий результат — `modernization-build.log`.
@@ -64,6 +68,14 @@ worktree на промежуточном API. Итоговый общий рез
 - HTTP: управляемый транспорт, настоящий Java HttpClient с локальным HTTP-сервером,
   ограничение тела ответа/времени, отмена запроса и повтора, поздние результаты,
   объединение подписчиков и исключение потребителя.
+- Совместимость звука: извлечён настоящий `Sound` из Paper API 1.21.11,
+  подтверждён отказ `Enum.valueOf`. Новый resolver выполнен с этим API
+  и обычным Keyed-объектом; bytecode Settings/SoundNames/Effects больше
+  не содержит ссылок на `org.bukkit.Sound`. Все имена старого Sound 1.21.1
+  разрешаются в прежние Minecraft-ключи.
+- Дополнительно все production-исходники скомпилированы против Paper API
+  1.21.11 с его Adventure API 4.26.1: [paper-12111-compile.log](evidence/paper-12111-compile.log),
+  exit code 0. Основной JAR по-прежнему собирается против API 1.21.1.
 
 ## Ограничения проверки
 
@@ -84,5 +96,25 @@ GitHub Releases в сети и workflow на GitHub Actions не запуска�
 от длины очереди и TPS. Начальные снимки статистики/чанков линейны по размеру.
 
 Чек-лист проверки на тестовом сервере перед установкой приведён в README.
-Независимое ревью всей реализации выполняется отдельно; его итог фиксируется
-после разбора подтверждённых замечаний.
+
+## Независимое ревью
+
+Первое ревью диапазона `fd5e31f..292702c` проверило все production-классы,
+тесты, ресурсы, миграцию, HTTP и сборочную конфигурацию и независимо запустило
+186 тестов без ошибок/пропусков. Его два Important-замечания по merge и Minor
+по синтаксису JSON воспроизведены отдельными RED-тестами и исправлены. Также
+устранена подтверждённая граница совместимости Sound. Новые регрессии входят
+в общий набор из 242 тестов.
+
+Повторное независимое ревью исправлений завершено без новых подтверждённых
+замечаний. Ревьюер проверил цепочки merge, сохранение PDC перед unload/close,
+порядок expiry, освобождение связей, повтор после ошибок, повторный вход,
+бюджеты и JSON-проверку; отдельно выполнил 242 теста без ошибок/пропусков,
+probe с API 1.21.11 и проверку отсутствия ссылок на Sound в production-bytecode.
+`git diff --check` прошёл. Готовность подтверждена в пределах автоматических
+проверок; живой сервер остаётся непроверенным.
+
+Источники различий Sound:
+[Paper 1.21.1](https://jd.papermc.io/paper/1.21.1/org/bukkit/Sound.html),
+[Paper 1.21.11](https://jd.papermc.io/paper/1.21.11/org/bukkit/Sound.html).
+Проверка API не заменяет запуск сервера.
