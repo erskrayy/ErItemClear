@@ -10,6 +10,7 @@ import net.erskrayy.eritemclear.config.Settings;
 import net.erskrayy.eritemclear.data.TrackedItem;
 import net.erskrayy.eritemclear.effect.Effects;
 import net.erskrayy.eritemclear.item.Hologram;
+import net.erskrayy.eritemclear.item.ItemTracker;
 import net.erskrayy.eritemclear.task.Cleaner;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,8 +23,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.io.StringReader;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.logging.Logger;
 
@@ -37,7 +40,9 @@ public abstract class ItemTestSupport {
     protected Settings settings;
     protected Hologram hologram;
     protected Cleaner cleaner;
-    protected Map<UUID, TrackedItem> tracked;
+    protected ItemTracker tracker;
+    protected Effects effects;
+    protected MutableClock clock;
 
     @BeforeEach
     void setUpItems() throws Exception {
@@ -45,10 +50,6 @@ public abstract class ItemTestSupport {
         world = server.addSimpleWorld("world");
         world.loadChunk(0, 0);
         plugin = mock(BetterItemClear.class);
-        // The production HashMap has the same fail-fast behavior. Stable ordering
-        // lets callbacks deterministically change entries still ahead in the sweep.
-        tracked = new LinkedHashMap<>();
-        when(plugin.getActiveHolograms()).thenReturn(tracked);
         when(plugin.getServer()).thenReturn(server);
         when(plugin.getLogger()).thenReturn(Logger.getLogger("CleanerTest"));
         when(plugin.isEnabled()).thenReturn(true);
@@ -61,11 +62,21 @@ public abstract class ItemTestSupport {
         settings.load();
         when(plugin.getSettings()).thenReturn(settings);
         hologram = spy(new Hologram(settings));
-        cleaner = new Cleaner(plugin, hologram, new Effects(plugin, settings));
+        doAnswer(call -> {
+            TextDisplay display = display();
+            display.teleport(((org.bukkit.entity.Item) call.getArgument(0)).getLocation());
+            return display;
+        }).when(hologram).create(any(), anyInt(), anyInt());
+        effects = spy(new Effects(plugin, settings));
+        clock = new MutableClock();
+        tracker = new ItemTracker(plugin, settings, clock, hologram, effects);
+        when(plugin.getItemTracker()).thenReturn(tracker);
+        cleaner = new Cleaner(tracker);
     }
 
     @AfterEach
     void tearDownItems() {
+        tracker.close();
         server.getScheduler().cancelTasks(plugin);
         MockBukkit.unmock();
     }
@@ -84,12 +95,19 @@ public abstract class ItemTestSupport {
     }
 
     protected TrackedItem track(ItemEntityMock item, int seconds) {
-        TextDisplay display = display();
-        display.teleport(item.getLocation());
-        item.addPassenger(display);
-        TrackedItem data = new TrackedItem(display, item, seconds, item.getLocation().getChunk());
-        tracked.put(item.getUniqueId(), data);
-        return data;
+        item.getPersistentDataContainer().set(ItemTracker.DEADLINE_KEY,
+                org.bukkit.persistence.PersistentDataType.LONG, clock.millis() + seconds * 1000L);
+        tracker.track(item);
+        return tracker.get(item.getUniqueId());
+    }
+
+    public static final class MutableClock extends Clock {
+        private long now = 1_000_000L;
+        public void advance(long millis) { now += millis; }
+        @Override public long millis() { return now; }
+        @Override public Instant instant() { return Instant.ofEpochMilli(now); }
+        @Override public ZoneId getZone() { return ZoneOffset.UTC; }
+        @Override public Clock withZone(ZoneId zone) { return this; }
     }
 
     public abstract static class TestDisplay extends DisplayMock implements TextDisplay {

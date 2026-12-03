@@ -1,0 +1,8 @@
+Artifact: build/libs/ErItemClear-2.0.0.jar
+SHA-256: 1c95439877abe5c9f99ce31d965940db2194f8110331fdbbfc205cae68a45df0
+Bytes: 83716
+Required resources and production classes: PASS
+Java class version 65, no bundled test dependencies: PASS
+JUnit XML totals: {'tests': 186, 'failures': 0, 'errors': 0, 'skipped': 0}
+All 16 formerly tracked .gradle files remain on disk: PASS
+Repeated Gradle jar --rerun-tasks produced the same SHA-256: PASS

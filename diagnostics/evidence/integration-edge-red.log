@@ -1,0 +1,51 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+
+ItemTrackerTest > oneSourceMergingIntoTwoTargetsPropagatesDeadlineToBoth() FAILED
+    org.opentest4j.AssertionFailedError: expected: <1002000> but was: <1060000>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+        at app//net.erskrayy.eritemclear.item.ItemTrackerTest.oneSourceMergingIntoTwoTargetsPropagatesDeadlineToBoth(ItemTrackerTest.java:85)
+
+UpdateAlertTest > notificationUsesConfiguredTemplateWithLiteralVersionValues() FAILED
+    org.opentest4j.AssertionFailedError: expected: <CUSTOM 2.1.0 / 1.9.9> but was: <==============================
+    | Доступна новая версия ErItemClear: 2.1.0
+    | Твоя версия: 1.9.9
+    | Скачать: https://github.com/erskrayy/ErItemClear/releases
+    ==============================>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+        at app//net.erskrayy.eritemclear.service.UpdateAlertTest.notificationUsesConfiguredTemplateWithLiteralVersionValues(UpdateAlertTest.java:194)
+
+2 tests completed, 2 failed
+
+> Task :test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/erskrayy/Projects/ErItemClear/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 7s
+4 actionable tasks: 2 executed, 2 up-to-date

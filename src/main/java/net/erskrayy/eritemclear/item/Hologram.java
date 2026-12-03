@@ -5,8 +5,12 @@ import net.erskrayy.eritemclear.service.Color;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.NamespacedKey;
+import org.bukkit.persistence.PersistentDataType;
 
 public class Hologram {
+
+    public static final NamespacedKey OWNER_KEY = NamespacedKey.fromString("eritemclear:hologram");
 
     private final Settings settings;
 
@@ -29,6 +33,7 @@ public class Hologram {
             d.text(Color.parse(text));
             d.setPersistent(false);
             d.setInvulnerable(true);
+            d.getPersistentDataContainer().set(OWNER_KEY, PersistentDataType.BYTE, (byte) 1);
         });
     }
 

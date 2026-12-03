@@ -1,233 +1,150 @@
 package net.erskrayy.eritemclear.task;
 
-import be.seeseemelk.mockbukkit.entity.ItemEntityMock;
 import net.erskrayy.eritemclear.ItemTestSupport;
 import net.erskrayy.eritemclear.command.Commands;
-import net.erskrayy.eritemclear.data.TrackedItem;
 import org.bukkit.command.Command;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityRemoveEvent;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-@SuppressWarnings("removal") // Exercise the removal event emitted by the 1.21.1 test server.
+@SuppressWarnings("removal")
 class CleanerTest extends ItemTestSupport {
     @Test
     void clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning() {
-        ItemEntityMock first = item();
-        track(first, 1);
-        ItemEntityMock second = item();
-        track(second, 1);
-        // Also exercise the exact collection used by the plugin in production.
-        tracked = new HashMap<>(tracked);
-        when(plugin.getActiveHolograms()).thenReturn(tracked);
-        Commands commands = new Commands(plugin, hologram);
-        AtomicBoolean cleared = new AtomicBoolean();
+        var first = item(); track(first, 1);
+        var second = item(); track(second, 1);
+        var commands = new Commands(plugin);
+        var cleared = new AtomicBoolean();
         server.getPluginManager().registerEvents(new Listener() {
-            @EventHandler
-            public void onRemove(EntityRemoveEvent event) {
+            @EventHandler public void onRemove(EntityRemoveEvent event) {
                 if (event.getEntity() == first && cleared.compareAndSet(false, true)) {
-                    commands.onCommand(server.getConsoleSender(), mock(Command.class),
-                            "eic", new String[]{"clear"});
+                    commands.onCommand(server.getConsoleSender(), mock(Command.class), "eic", new String[]{"clear"});
+                    commands.tick();
                 }
             }
         }, plugin);
-
+        clock.advance(1000);
         assertDoesNotThrow(cleaner::run);
-
         assertTrue(cleared.get());
-        assertTrue(first.isDead());
-        assertTrue(second.isDead());
-        assertTrue(tracked.isEmpty());
-        assertDoesNotThrow(cleaner::run);
+        assertTrue(first.isDead()); assertTrue(second.isDead());
+        assertEquals(0, tracker.size());
     }
 
     @Test
     void transientTextFailureMustNotAbandonTheItem() {
-        ItemEntityMock item = item();
-        TrackedItem data = track(item, 2);
-        doThrow(new IllegalStateException("temporary text failure"))
-                .doCallRealMethod().when(hologram).updateText(any(), anyInt(), anyInt());
-
-        assertDoesNotThrow(cleaner::run);
-        assertSame(data, tracked.get(item.getUniqueId()), "live item must remain eligible for cleanup");
-        cleaner.run();
-
-        assertTrue(item.isDead(), "the original deadline must still remove the item");
-        assertTrue(tracked.isEmpty());
+        var item = item(); var data = track(item, 2);
+        doThrow(new IllegalStateException("temporary text failure")).doCallRealMethod()
+                .when(hologram).updateText(any(), anyInt(), anyInt());
+        clock.advance(1000); cleaner.run();
+        assertSame(data, tracker.get(item.getUniqueId()));
+        clock.advance(1000); cleaner.run();
+        assertTrue(item.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void missingDisplayMustNotCancelTheItemDeadline() {
-        ItemEntityMock item = item();
-        TrackedItem data = track(item, 1);
-        data.getDisplay().remove();
-
-        cleaner.run();
-
-        assertTrue(item.isDead(), "losing a cosmetic entity must not disable item cleanup");
-        assertTrue(tracked.isEmpty());
+        var item = item(); var data = track(item, 1); data.getDisplay().remove();
+        clock.advance(1000); cleaner.run();
+        assertTrue(item.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved() {
-        ItemEntityMock item = spy(item());
-        TrackedItem data = track(item, 1);
-        doThrow(new IllegalStateException("temporary removal failure"))
-                .doCallRealMethod().when(item).remove();
-
-        assertDoesNotThrow(cleaner::run);
-        assertSame(data, tracked.get(item.getUniqueId()), "failed removal must remain pending");
+        var item = spy(item()); var data = track(item, 1); var display = data.getDisplay();
+        doThrow(new IllegalStateException("temporary removal failure")).doCallRealMethod().when(item).remove();
+        clock.advance(1000); cleaner.run();
+        assertSame(data, tracker.get(item.getUniqueId()));
         cleaner.run();
-
-        assertTrue(item.isDead());
-        assertTrue(data.getDisplay().isDead());
-        assertTrue(tracked.isEmpty());
+        assertTrue(item.isDead()); assertTrue(display.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover() {
-        ItemEntityMock broken = item();
-        TrackedItem data = track(broken, 1);
-        ItemEntityMock healthy = item();
-        track(healthy, 1);
-        doThrow(new IllegalStateException("temporary display removal failure"))
-                .when(data.getDisplay()).remove();
-
-        assertDoesNotThrow(cleaner::run, "one failing entity must not abort the whole sweep");
-        assertTrue(healthy.isDead(), "unrelated expired items must be processed");
-        assertTrue(tracked.containsKey(broken.getUniqueId()), "unfinished cleanup must be retried");
-
-        doCallRealMethod().when(data.getDisplay()).remove();
-        cleaner.run();
-        assertTrue(broken.isDead());
-        assertTrue(data.getDisplay().isDead());
-        assertTrue(tracked.isEmpty());
+        var broken = item(); var data = track(broken, 1); var display = data.getDisplay();
+        var healthy = item(); track(healthy, 1);
+        doThrow(new IllegalStateException("temporary display removal failure")).when(display).remove();
+        clock.advance(1000); assertDoesNotThrow(cleaner::run);
+        assertTrue(healthy.isDead()); assertTrue(broken.isDead(), "cosmetics cannot block removal");
+        assertSame(data, tracker.get(broken.getUniqueId()), "retry unfinished display cleanup");
+        doCallRealMethod().when(display).remove(); cleaner.run();
+        assertTrue(display.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void removalListenerCanAddAnItemWithoutInvalidatingTheSweep() {
-        ItemEntityMock first = item();
-        track(first, 1);
-        ItemEntityMock second = item();
-        track(second, 1);
-        ItemEntityMock addedByListener = item();
+        var first = item(); track(first, 1); var second = item(); track(second, 1); var added = item();
         server.getPluginManager().registerEvents(new Listener() {
-            @EventHandler
-            public void onRemove(EntityRemoveEvent event) {
-                if (event.getEntity() == first) {
-                    track(addedByListener, 2);
-                }
+            @EventHandler public void onRemove(EntityRemoveEvent event) {
+                if (event.getEntity() == first) track(added, 2);
             }
         }, plugin);
-
-        assertDoesNotThrow(cleaner::run);
-
-        assertTrue(first.isDead());
-        assertTrue(second.isDead());
-        assertEquals(1, tracked.size());
-        assertEquals(2, tracked.get(addedByListener.getUniqueId()).getTimeLeft(),
-                "items added during callbacks start on the following sweep");
-        cleaner.run();
-        assertFalse(addedByListener.isDead());
-        cleaner.run();
-        assertTrue(addedByListener.isDead());
-        assertTrue(tracked.isEmpty());
+        clock.advance(1000); assertDoesNotThrow(cleaner::run);
+        assertTrue(first.isDead()); assertTrue(second.isDead()); assertEquals(1, tracker.size());
+        cleaner.run(); assertFalse(added.isDead());
+        clock.advance(2000); cleaner.run(); assertTrue(added.isDead());
     }
 
     @Test
     void removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep() {
-        ItemEntityMock first = item();
-        track(first, 1);
-        ItemEntityMock pickedUp = item();
-        TrackedItem pickedUpData = track(pickedUp, 5);
-        ItemEntityMock last = item();
-        track(last, 1);
+        var first = item(); track(first, 1); var picked = item(); track(picked, 5);
+        var last = item(); track(last, 1);
         server.getPluginManager().registerEvents(new Listener() {
-            @EventHandler
-            public void onRemove(EntityRemoveEvent event) {
-                if (event.getEntity() == first) {
-                    tracked.remove(pickedUp.getUniqueId());
-                    pickedUpData.getDisplay().remove();
-                }
+            @EventHandler public void onRemove(EntityRemoveEvent event) {
+                if (event.getEntity() == first) tracker.unload(picked);
             }
         }, plugin);
-
-        assertDoesNotThrow(cleaner::run);
-
-        assertTrue(first.isDead());
-        assertTrue(last.isDead());
-        assertFalse(pickedUp.isDead(), "an entry released by a callback is no longer ours to process");
-        assertTrue(tracked.isEmpty());
+        clock.advance(1000); assertDoesNotThrow(cleaner::run);
+        assertTrue(first.isDead()); assertTrue(last.isDead()); assertFalse(picked.isDead());
+        assertEquals(0, tracker.size());
     }
 
     @Test
     void removalListenerReplacementForTheSameIdIsNotDiscarded() {
-        ItemEntityMock item = item();
-        TrackedItem original = track(item, 1);
-        TrackedItem replacement = new TrackedItem(display(), item, 5, item.getLocation().getChunk());
+        var item = item(); var original = track(item, 1); var oldDisplay = original.getDisplay();
         server.getPluginManager().registerEvents(new Listener() {
-            @EventHandler
-            public void onRemove(EntityRemoveEvent event) {
-                if (event.getEntity() == original.getDisplay()) {
-                    tracked.put(item.getUniqueId(), replacement);
+            @EventHandler public void onRemove(EntityRemoveEvent event) {
+                if (event.getEntity() == oldDisplay) {
+                    tracker.unload(item);
+                    track(item, 5);
                 }
             }
         }, plugin);
-
-        cleaner.run();
-
-        assertTrue(item.isDead());
-        assertSame(replacement, tracked.get(item.getUniqueId()), "completion belongs only to the old entry");
-        assertEquals(5, replacement.getTimeLeft());
-        cleaner.run();
-        assertTrue(replacement.getDisplay().isDead());
-        assertTrue(tracked.isEmpty());
+        clock.advance(1000); cleaner.run();
+        // Reentrant replacement owns its own queue token, never removed by old completion.
+        var replacement = tracker.get(item.getUniqueId());
+        assertNotNull(replacement);
+        assertNotSame(original, replacement);
+        assertEquals(clock.millis() + 5000, replacement.getExpiresAt());
+        cleaner.run(); assertEquals(0, tracker.size());
     }
 
     @Test
     void nullDisplayMustNotCancelTheItemDeadline() {
-        ItemEntityMock item = item();
-        tracked.put(item.getUniqueId(), new TrackedItem(null, item, 1, item.getLocation().getChunk()));
-
-        cleaner.run();
-
-        assertTrue(item.isDead());
-        assertTrue(tracked.isEmpty());
+        doReturn(null).when(hologram).create(any(), anyInt(), anyInt());
+        var item = item(); track(item, 1);
+        clock.advance(1000); cleaner.run();
+        assertTrue(item.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void alreadyRemovedItemStillHasItsDisplayCleanedUp() {
-        ItemEntityMock item = item();
-        TrackedItem data = track(item, 5);
-        item.remove();
-
-        cleaner.run();
-
-        assertTrue(data.getDisplay().isDead());
-        assertTrue(tracked.isEmpty());
+        var item = item(); var display = track(item, 5).getDisplay(); item.remove(); cleaner.run();
+        assertTrue(display.isDead()); assertEquals(0, tracker.size());
     }
 
     @Test
     void ordinaryCountdownAndRepeatedSweepsRemoveEachEntityOnce() {
-        ItemEntityMock item = item();
-        TrackedItem data = track(item, 2);
-
-        cleaner.run();
-        assertFalse(item.isDead());
-        assertEquals(1, data.getTimeLeft());
-        cleaner.run();
-        cleaner.run();
-
-        assertTrue(item.isDead());
-        assertTrue(data.getDisplay().isDead());
-        assertTrue(tracked.isEmpty());
+        var item = item(); var display = track(item, 2).getDisplay();
+        clock.advance(1000); cleaner.run(); assertFalse(item.isDead());
+        assertEquals(1, tracker.get(item.getUniqueId()).secondsLeft(clock.millis()));
+        clock.advance(1000); cleaner.run(); cleaner.run();
+        assertTrue(item.isDead()); assertTrue(display.isDead()); assertEquals(0, tracker.size());
     }
 }

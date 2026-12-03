@@ -1,0 +1,94 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava FAILED
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:98: error: cannot find symbol
+        int budget = settings.getBatchSize();
+                             ^
+  symbol:   method getBatchSize()
+  location: variable settings of type Settings
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:176: error: cannot find symbol
+            if (!settings.getHologramsEnabled()) { removeDisplay(data); return; }
+                         ^
+  symbol:   method getHologramsEnabled()
+  location: variable settings of type Settings
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:184: error: cannot find symbol
+                if (displays >= settings.getMaxHolograms() || now < data.getNextDisplayAttempt()) return;
+                                        ^
+  symbol:   method getMaxHolograms()
+  location: variable settings of type Settings
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:235: error: cannot find symbol
+                    if (displays > settings.getMaxHolograms()) removeDisplay(data);
+                                           ^
+  symbol:   method getMaxHolograms()
+  location: variable settings of type Settings
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/Filter.java:29: error: cannot find symbol
+        return settings.getExcludedWorlds().contains(item.getWorld().getName())
+                       ^
+  symbol:   method getExcludedWorlds()
+  location: variable settings of type Settings
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/BetterItemClear.java:49: error: constructor ItemEvents in class ItemEvents cannot be applied to given types;
+                new ItemEvents(this, filter, lifetime, hologram), this);
+                ^
+  required: ItemTracker
+  found:    BetterItemClear,Filter,Lifetime,Hologram
+  reason: actual and formal argument lists differ in length
+/home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/BetterItemClear.java:57: error: constructor Cleaner in class Cleaner cannot be applied to given types;
+        new Cleaner(this, hologram, effects).runTaskTimer(this, 20L, 20L);
+        ^
+  required: ItemTracker
+  found:    BetterItemClear,Hologram,Effects
+  reason: actual and formal argument lists differ in length
+7 errors
+[Incubating] Problems report is available at: file:///home/erskrayy/Projects/ErItemClear/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/BetterItemClear.java:49: error: constructor ItemEvents in class ItemEvents cannot be applied to given types;
+                  new ItemEvents(this, filter, lifetime, hologram), this);
+                  ^
+    required: ItemTracker
+    found:    BetterItemClear,Filter,Lifetime,Hologram
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/BetterItemClear.java:57: error: constructor Cleaner in class Cleaner cannot be applied to given types;
+          new Cleaner(this, hologram, effects).runTaskTimer(this, 20L, 20L);
+          ^
+    required: ItemTracker
+    found:    BetterItemClear,Hologram,Effects
+    reason: actual and formal argument lists differ in length
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:98: error: cannot find symbol
+          int budget = settings.getBatchSize();
+                               ^
+    symbol:   method getBatchSize()
+    location: variable settings of type Settings
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:176: error: cannot find symbol
+              if (!settings.getHologramsEnabled()) { removeDisplay(data); return; }
+                           ^
+    symbol:   method getHologramsEnabled()
+    location: variable settings of type Settings
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:184: error: cannot find symbol
+                  if (displays >= settings.getMaxHolograms() || now < data.getNextDisplayAttempt()) return;
+                                          ^
+    symbol:   method getMaxHolograms()
+    location: variable settings of type Settings
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/ItemTracker.java:235: error: cannot find symbol
+                      if (displays > settings.getMaxHolograms()) removeDisplay(data);
+                                             ^
+    symbol:   method getMaxHolograms()
+    location: variable settings of type Settings
+  /home/erskrayy/Projects/ErItemClear/src/main/java/net/erskrayy/eritemclear/item/Filter.java:29: error: cannot find symbol
+          return settings.getExcludedWorlds().contains(item.getWorld().getName())
+                         ^
+    symbol:   method getExcludedWorlds()
+    location: variable settings of type Settings
+  7 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 3s
+1 actionable task: 1 executed

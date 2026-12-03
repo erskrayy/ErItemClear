@@ -1,14 +1,7 @@
 package net.erskrayy.eritemclear.listener;
 
-import net.erskrayy.eritemclear.BetterItemClear;
-import net.erskrayy.eritemclear.data.TrackedItem;
-import net.erskrayy.eritemclear.item.Filter;
-import net.erskrayy.eritemclear.item.Hologram;
-import net.erskrayy.eritemclear.item.Lifetime;
-import org.bukkit.Bukkit;
-import org.bukkit.Chunk;
+import net.erskrayy.eritemclear.item.ItemTracker;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -16,76 +9,33 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.ItemDespawnEvent;
 import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.event.entity.ItemSpawnEvent;
-import org.bukkit.inventory.ItemStack;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.event.world.EntitiesUnloadEvent;
 
-public class ItemEvents implements Listener {
+/** Observe the final event result; the common tick reconciles actual entity state. */
+public final class ItemEvents implements Listener {
+    private final ItemTracker tracker;
+    public ItemEvents(ItemTracker tracker) { this.tracker = tracker; }
 
-    private final BetterItemClear plugin;
-    private final Filter filter;
-    private final Lifetime lifetime;
-    private final Hologram hologram;
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onItemSpawn(ItemSpawnEvent event) { tracker.defer(event.getEntity()); }
 
-    public ItemEvents(BetterItemClear plugin, Filter filter, Lifetime lifetime, Hologram hologram) {
-        this.plugin = plugin;
-        this.filter = filter;
-        this.lifetime = lifetime;
-        this.hologram = hologram;
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onItemPickup(EntityPickupItemEvent event) { tracker.defer(event.getItem()); }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onItemDespawn(ItemDespawnEvent event) { tracker.defer(event.getEntity()); }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onItemMerge(ItemMergeEvent event) { tracker.merge(event.getEntity(), event.getTarget()); }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onEntitiesLoad(EntitiesLoadEvent event) {
+        for (var entity : event.getEntities()) if (entity instanceof Item item) tracker.defer(item);
     }
 
-    public void createHologram(Item item) {
-        if (item.isDead() || !item.isValid() || plugin.getActiveHolograms().containsKey(item.getUniqueId())) return;
-
-        ItemStack stack = item.getItemStack();
-        String materialName = stack.getType().name();
-        int amount = stack.getAmount();
-
-        if (filter.isExcluded(stack, materialName)) return;
-
-        int time = lifetime.calculate(materialName, item.getWorld().getName());
-        TextDisplay display = hologram.create(item, time, amount);
-
-        item.addPassenger(display);
-        Chunk chunk = item.getLocation().getChunk();
-        plugin.getActiveHolograms().put(item.getUniqueId(), new TrackedItem(display, item, time, chunk));
-    }
-
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onItemSpawn(ItemSpawnEvent event) {
-        Item item = event.getEntity();
-        Bukkit.getScheduler().runTask(plugin, () -> createHologram(item));
-    }
-
-    @EventHandler
-    public void onItemPickup(EntityPickupItemEvent event) {
-        removeHologram(event.getItem());
-    }
-
-    @EventHandler
-    public void onItemDespawn(ItemDespawnEvent event) {
-        removeHologram(event.getEntity());
-    }
-
-    @EventHandler
-    public void onItemMerge(ItemMergeEvent event) {
-        Item target = event.getTarget();
-        removeHologram(event.getEntity());
-        updateHologramCountNextTick(target);
-    }
-
-    private void updateHologramCountNextTick(Item target) {
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            TrackedItem data = plugin.getActiveHolograms().get(target.getUniqueId());
-            if (data == null || data.getDisplay() == null || data.getDisplay().isDead() || target.isDead()) return;
-
-            int amount = target.getItemStack().getAmount();
-            hologram.updateText(data.getDisplay(), data.getTimeLeft(), amount);
-        });
-    }
-
-    void removeHologram(Item item) {
-        TrackedItem data = plugin.getActiveHolograms().remove(item.getUniqueId());
-        if (data != null) {
-            hologram.remove(data.getDisplay());
-        }
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onEntitiesUnload(EntitiesUnloadEvent event) {
+        for (var entity : event.getEntities()) if (entity instanceof Item item) tracker.unload(item);
     }
 }

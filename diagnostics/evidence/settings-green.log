@@ -1,0 +1,65 @@
+Task 1 GREEN, Java 21, isolated eritemclear-settings worktree based on b963574
+Gradle: /home/erskrayy/.gradle/wrapper/dists/gradle-8.11.1-bin/bpt9gzteqjrbo1mjrsomdt32c/gradle-8.11.1/bin/gradle
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+Common flags: --no-daemon --console=plain --project-cache-dir /tmp/opencode/eritemclear-settings-cache
+
+Focused command: [Gradle + common flags] test --tests 'net.erskrayy.eritemclear.config.*'
+Actual output excerpts:
+MigrationTest > invalidDiskReloadDoesNotMigrateOrPublishAnySettings() PASSED
+MigrationTest > migrationAddsCommandMessagesWhilePreservingLegacyUserTemplates() PASSED
+MigrationTest > legacyMigrationBacksUpOriginalAndKeepsUnknownKeysAndUserValues() PASSED
+MigrationTest > diskLoadPublishesOnlyAfterSuccessfulMigration() PASSED
+MigrationTest > diskLoadReadsStrictYamlAndLeavesSnapshotAndBrokenFileUntouched() PASSED
+MigrationTest > invalidConfigurationIsRejectedBeforeBackupOrRewrite() PASSED
+MigrationTest > failedBackupLeavesBothFileAndActiveSnapshotUnchanged() PASSED
+MigrationTest > versionTwoIsNotRewrittenAndOriginalBackupSurvivesRepeatedMigration() PASSED
+SettingsTest > failedReloadPreservesEveryPreviouslyPublishedCollection() PASSED
+SettingsTest > commandDefaultsProvideEveryIntegrationMessage() PASSED
+SettingsTest > commandStatisticsDefaultsShowEntitiesAndStackItemsSeparately() PASSED
+SettingsTest > commandProgressAndStatusUseTheAgreedPlaceholders() PASSED
+SettingsTest > validPdcKeysPreserveNamespaceAndPathWithoutAnArtificialLengthLimit() PASSED
+SettingsTest > existingUserMessageTemplatesKeepTheirOriginalPlaceholders() PASSED
+SettingsTest > legacyResourceLoadsIncludingEmptyYamlSections() PASSED
+SettingsTest > materialNormalizationDoesNotDependOnProcessLocale() PASSED
+BUILD SUCCESSFUL in 5s
+4 actionable tasks: 2 executed, 2 up-to-date
+Exit code: 0
+
+Full command: [Gradle + common flags] test
+Actual output excerpts:
+CleanerTest > nullDisplayMustNotCancelTheItemDeadline() PASSED
+CleanerTest > removalListenerCanUntrackAnotherItemWithoutAbortingTheSweep() PASSED
+CleanerTest > transientItemRemovalFailureIsRetriedAfterItsDisplayWasRemoved() PASSED
+CleanerTest > missingDisplayMustNotCancelTheItemDeadline() PASSED
+CleanerTest > removalListenerCanAddAnItemWithoutInvalidatingTheSweep() PASSED
+CleanerTest > removalListenerReplacementForTheSameIdIsNotDiscarded() PASSED
+CleanerTest > alreadyRemovedItemStillHasItsDisplayCleanedUp() PASSED
+CleanerTest > ordinaryCountdownAndRepeatedSweepsRemoveEachEntityOnce() PASSED
+CleanerTest > clearCommandFromRemovalListenerCanFinishWhileCleanerIsRunning() PASSED
+CleanerTest > brokenDisplayCleanupDoesNotAbortOtherItemsAndCanRecover() PASSED
+CleanerTest > transientTextFailureMustNotAbandonTheItem() PASSED
+BUILD SUCCESSFUL in 5s
+4 actionable tasks: 1 executed, 3 up-to-date
+Exit code: 0
+
+Counts parsed from the final Gradle JUnit XML (tests/failures/errors/skipped):
+net.erskrayy.eritemclear.config.MigrationTest: 8/0/0/0
+net.erskrayy.eritemclear.config.SettingsTest: 107/0/0/0
+net.erskrayy.eritemclear.task.CleanerTest: 11/0/0/0
+TOTAL: 126/0/0/0
+
+Non-failing JVM diagnostic present in both runs:
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+Review: author self-review, no additional agents (delegated scope restriction).
+Public declarations compared against b963574: none removed; only requested load overload/getters added.
+git diff --check: clean.
+Implementation choices within the specification: lifetime 1..604800 seconds;
+holograms.max-active 1..100000; tracking.batch-size 1..65536;
+tracking.scan-chunks-per-tick 1..1024; effects.volume 0..16; effects.pitch 0..2.
+Migration backup: config.yml.bak, never overwritten; config-version 2 is not rewritten.
+Atomic replacement uses ATOMIC_MOVE, with REPLACE_EXISTING fallback when unsupported.
+Existing user message templates and unknown YAML keys are preserved.
+No changes to build, resources, main plugin, other modules, skills, or shared logs.
+Verification covers this worktree's existing Gradle test suite; parent ItemTracker integration
+and a live Paper/Purpur server are outside this delegated worktree's verification.

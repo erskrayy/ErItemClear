@@ -10,3 +10,6 @@ out/
 .settings/
 *.class
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
+.gradle/
+.superpowers/

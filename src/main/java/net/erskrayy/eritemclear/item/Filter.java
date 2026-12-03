@@ -5,6 +5,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.entity.Item;
+import java.util.Locale;
 
 public class Filter {
 
@@ -19,8 +21,13 @@ public class Filter {
 
         if (!settings.isExclusionsEnabled()) return false;
 
-        boolean isInList = settings.getExcludedMaterials().contains(materialName);
+        boolean isInList = settings.getExcludedMaterials().contains(materialName.toUpperCase(Locale.ROOT));
         return settings.isWhitelistMode() != isInList;
+    }
+
+    public boolean isExcluded(Item item) {
+        return settings.getExcludedWorlds().contains(item.getWorld().getName())
+                || isExcluded(item.getItemStack(), item.getItemStack().getType().name());
     }
 
     private boolean hasExcludedNbt(ItemStack stack) {

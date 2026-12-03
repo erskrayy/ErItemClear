@@ -2,8 +2,34 @@ name: erItemClear
 version: '${version}'
 main: net.erskrayy.eritemclear.BetterItemClear
 api-version: '1.21'
+description: Очистка дропа с сохраняемыми таймерами и необязательными голограммами
+authors: [erskrayy]
+website: https://github.com/erskrayy/ErItemClear
 commands:
   eritemclear:
     description: Команда управления ErItemClear
-    permission: eritemclear.admin
+    usage: /<command> help|info|status|reload|clear|cancel
     aliases: [eic]
+permissions:
+  eritemclear.admin:
+    description: Полный доступ к ErItemClear и уведомлениям об обновлении
+    default: op
+    children:
+      eritemclear.command.help: true
+      eritemclear.command.info: true
+      eritemclear.command.status: true
+      eritemclear.command.reload: true
+      eritemclear.command.clear: true
+      eritemclear.command.cancel: true
+  eritemclear.command.help:
+    default: op
+  eritemclear.command.info:
+    default: op
+  eritemclear.command.status:
+    default: op
+  eritemclear.command.reload:
+    default: op
+  eritemclear.command.clear:
+    default: op
+  eritemclear.command.cancel:
+    default: op
