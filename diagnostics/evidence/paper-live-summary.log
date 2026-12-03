@@ -1,0 +1,45 @@
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS plugin-enabled
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS command eic help
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS command eic status
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS command eic info
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS real-spawn-pdc
+[20:48:46 INFO]: [ErItemClearSmoke] SMOKE PASS real-text-display
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS automatic-expiry
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS expired-hologram-cleaned
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS expired-record-cleaned
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS valid-reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS invalid-reload-keeps-settings
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS one-task-after-reloads
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic info
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic clear
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS clear-first-batch-two
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic cancel
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS cancel-preserves-remainder
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS disable-holograms
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS reload-protects-drops
+[20:48:49 INFO]: [ErItemClearSmoke] SMOKE PASS command eic reload
+[20:48:52 INFO]: [ErItemClearSmoke] SMOKE PASS native-item-merge
+[20:48:52 INFO]: [ErItemClearSmoke] SMOKE PASS merge-stack-total
+[20:48:52 INFO]: [ErItemClearSmoke] SMOKE PASS merge-earliest-pdc
+[20:48:52 INFO]: [ErItemClearSmoke] SMOKE PASS live-drop-before-shutdown
+[20:48:52 INFO]: [ErItemClearSmoke] SMOKE PHASE1 COMPLETE
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS plugin-enabled
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS drop-survives-real-restart
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS deadline-survives-real-restart
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS tracker-restored-from-world
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS hologram-restored
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS command eic status
+[20:49:05 INFO]: [ErItemClearSmoke] SMOKE PASS command eic clear
+[20:49:06 INFO]: [ErItemClearSmoke] SMOKE PASS clear-after-restart
+[20:49:06 INFO]: [ErItemClearSmoke] SMOKE ALL COMPLETE
+PASS: real Paper 1.21.11 build 132, two clean lifecycle phases.
+PASS markers: 38
+Plugin SHA-256: 8634c9423b3f36776aeefe5ee7dd2511bafac9ddc3c325d1c188829d94383a92
+Manual client: owner confirmed rendered countdowns/stack counts and disappearance at zero.
+Fixture correction: pickupDelay=32767 disables vanilla merging; corrected to finite 200.
